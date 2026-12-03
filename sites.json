@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Wentzel Dr.",
+    "url": "https://wentzel-dr.de/immobilien/",
+    "link_regex": "https://wentzel-dr\\.de/immobilie/[a-z0-9%\\-]+/"
+  },
+  {
+    "name": "Stark Immobilien",
+    "url": "https://stark-immo.com/mietangebote/",
+    "link_regex": "https://stark-immo\\.com/mietobjekte/[a-z0-9%\\-]+/"
+  },
+  {
+    "name": "ohne-makler Winterhude",
+    "url": "https://www.ohne-makler.net/immobilien/wohnung-mieten/hamburg/hamburg-winterhude/",
+    "link_regex": "/immobilie/[a-z0-9]{6}/"
+  },
+  {
+    "name": "Kleinanzeigen Hamburg (bis 1.400 €)",
+    "url": "https://www.kleinanzeigen.de/s-wohnung-mieten/hamburg/preis::1400/c203l9409",
+    "link_regex": "/s-anzeige/[a-z0-9\\-]+/[0-9]+-203-[0-9]+"
+  },
+  {
+    "name": "Wohnwerte Hamburg",
+    "url": "https://www.wohnwerte-hamburg.de/mietangebote",
+    "link_regex": "/objekt/[a-z0-9\\-]+"
+  },
+  {
+    "name": "Bayer & Partner",
+    "url": "https://www.bayer-immobilien.de/wohnenimmobilien-zur-miete/",
+    "link_regex": "image/objekt/detail/[0-9]+",
+    "open_url": "https://www.bayer-immobilien.de/wohnenimmobilien-zur-miete/"
+  },
+  {
+    "name": "Friedrichsen",
+    "url": "https://www.friedrichsen-immobilien.de/wohnen-mieten/",
+    "link_regex": "image/objekt/detail/[0-9]+",
+    "open_url": "https://www.friedrichsen-immobilien.de/wohnen-mieten/"
+  },
+  {
+    "name": "Maike Schlöbohm",
+    "url": "https://www.maike-schloebohm.de/category/angebote/",
+    "link_regex": "https://www\\.maike-schloebohm\\.de/(?!category|wp-|page|xmlrpc)[a-z0-9%\\-]{30,}/"
+  },
+  {
+    "name": "Baumgarte + Fiebig",
+    "url": "https://www.immobilien-baumgarte.de/objekte-vermietung-1/wohnen/",
+    "link_regex": "image/i[0-9a-f]{15}",
+    "open_url": "https://www.immobilien-baumgarte.de/objekte-vermietung-1/wohnen/"
+  }
+]
