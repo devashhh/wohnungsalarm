@@ -1,59 +1,285 @@
 #!/usr/bin/env python3
-"""Wohnungs-Alarm: checks listing pages and sends a push (ntfy.sh) for every NEW listing link."""
-import json, os, re, sys, urllib.request, urllib.parse, html
+"""Wohnungs-Alarm v2
+Checks listing pages, opens each NEW listing, reads price / size / rooms / address,
+applies the filters in settings.json and sends a push via ntfy.sh.
+Never crashes the workflow (no GitHub failure e-mails)."""
+import json, os, re, sys, html, time, urllib.request, urllib.parse
 
-SITES_FILE = "sites.json"
-SEEN_FILE = "seen.json"
+SITES_FILE, SEEN_FILE, SETTINGS_FILE = "sites.json", "seen.json", "settings.json"
 TOPIC = os.environ.get("NTFY_TOPIC", "").strip()
+DRY = os.environ.get("DRY_RUN") == "1"          # for testing: print instead of push
 UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36"
+S = {}  # settings
 
+# ---------------------------------------------------------------- helpers
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "de-DE,de;q=0.9"})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    with urllib.request.urlopen(req, timeout=25) as r:
         return r.read().decode("utf-8", "replace")
 
-def notify(title, msg, link):
-    if not TOPIC:
-        print("[no NTFY_TOPIC set]", title, msg, link); return
-    req = urllib.request.Request(
-        f"https://ntfy.sh/{TOPIC}", data=msg.encode("utf-8"),
-        headers={"Title": title.encode("utf-8").decode("latin-1", "ignore"),
-                 "Click": link, "Priority": "high", "Tags": "house"})
-    urllib.request.urlopen(req, timeout=30)
+def to_text(h):
+    h = re.sub(r"(?is)<(script|style|noscript|svg|nav|footer|header|form)\b.*?</\1>", " ", h)
+    h = re.sub(r"(?i)<br\s*/?>|</(p|div|li|tr|dd|dt|h\d)>", "\n", h)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", h))
+    t = re.sub(r"[ \t\r\f\v\xa0]+", " ", t)
+    return re.sub(r"\n\s*\n+", "\n", t).strip()
 
-def main():
+def num(s):
+    """German number -> float: '1.157,00' -> 1157.0, '52,5' -> 52.5, '1157.00' -> 1157.0"""
+    if s is None: return None
+    s = s.strip().rstrip(".,")
+    if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", s): s = s.replace(".", "").replace(",", ".")
+    elif re.fullmatch(r"\d+,\d+", s): s = s.replace(",", ".")
+    elif re.fullmatch(r"\d+\.\d{1,2}", s): pass
+    else: s = s.replace(".", "").replace(",", ".")
+    try: return float(s)
+    except ValueError: return None
+
+N = r"(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[,.]\d{1,2})?)"
+def first(patterns, t, lo=None, hi=None):
+    for p in patterns:
+        for m in re.finditer(p, t, re.I):
+            v = num(m.group("n"))
+            if v is not None and (lo is None or v >= lo) and (hi is None or v <= hi):
+                return v
+    return None
+
+STREET = r"([A-ZÄÖÜ][a-zäöüß\-]+(?:[ \-][A-ZÄÖÜ]?[a-zäöüß\-]+)*(?:straße|strasse|str\.|weg|allee|chaussee|damm|ring|platz|stieg|kamp|twiete|ufer|reihe|redder|wall|deich|gang|brook|hof|berg|markt|park|graben|twiete|bogen|terrasse|koppel|landstraße|höhe|grund|winkel)(?: \d+ ?[a-zA-Z]?(?:-\d+)?)?)"
+
+# ---------------------------------------------------------------- parsing
+def parse_generic(h, url):
+    t = to_text(h)
+    cands = re.findall(r'(?i)<meta property="og:title" content="([^"]+)"', h) + re.findall(r"(?is)<h1[^>]*>(.*?)</h1>", h) \
+        + re.findall(r"(?is)<title>(.*?)</title>", h)
+    cands = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).strip() for c in cands]
+    cands = [c for c in cands if c]
+    good = [c for c in cands if re.search(r"zimmer|wohnung|apartment|maisonette|altbau|dachgeschoss|penthouse|loft", c, re.I)]
+    title = re.split(r" [»|–-] (?=[^»|–-]*(?:Immobilien|Makler|GmbH|Wentzel|Bayer))", (good or cands or [""])[0])[0]
+    return title, t, t[:6000]
+
+def parse_kleinanzeigen(h):
+    g = lambda p: (re.search(p, h, re.S | re.I) or [None, ""])[1]
+    clean = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+    title = clean(g(r'id="vip-ad-title"[^>]*>(.*?)</h1>'))
+    price = clean(g(r'id="vip-ad-price"[^>]*>(.*?)</'))
+    addr = clean(g(r'id="vip-ad-address"[^>]*>(.*?)</div>'))
+    details = clean(g(r'class="definition-list-addetails"[^>]*>(.*?)</dl>'))
+    desc = clean(g(r'id="viewad-description-text"[^>]*>(.*?)</p>'))
+    t = f"{title}\nAdresse: {addr}\nPreis: {price}\n{details}\n{desc}"
+    return title, t, title + "\n" + desc, price, addr
+
+def parse_wggesucht(h):
+    g = lambda p: (re.search(p, h, re.S | re.I) or [None, ""])[1]
+    clean = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+    title = clean(g(r'<meta property="og:title" content="([^"]+)"'))
+    facts = " ".join(clean(x) + ";" for x in re.findall(r'(?is)class="key_fact_detail">(.*?)</b>', h))
+    addr = clean(g(r'(?is)Adresse\s*</h2>.*?<span class="section_panel_detail">(.*?)</span>'))
+    desc = clean(g(r'(?is)id="ad_description_text">(.*?)<div class="row'))[:5000]
+    t = f"{title}\nAdresse: {addr}\n{facts}\n{desc}"
+    return title, t, title + "\n" + desc, addr
+
+def extract(site, link, page_ctx=None):
+    """returns dict with title, warm, cold, price, size, rooms, address, plz, district, text, desc"""
+    d = {"title": "", "warm": None, "cold": None, "price": None, "size": None, "rooms": None,
+         "address": "", "plz": None, "district": None, "text": "", "desc": "", "url": link}
+    addr_hint = ""
+    if page_ctx is not None:                       # list-page item (no detail page)
+        d["title"] = next((l.strip() for l in page_ctx.split("\n") if re.search(r"zimmer|wohnung|apartment|maisonette|altbau|penthouse|loft", l, re.I)), page_ctx.split("\n")[0])[:150]
+        t = d["desc"] = page_ctx
+    else:
+        h = fetch(link)
+        if "kleinanzeigen.de" in link:
+            d["title"], t, d["desc"], price, addr_hint = parse_kleinanzeigen(h)
+            d["price"] = first([r"(?P<n>" + N + r")\s*€"], price, 100, 20000)
+        elif "wg-gesucht.de" in link:
+            d["title"], t, d["desc"], addr_hint = parse_wggesucht(h)
+        else:
+            d["title"], t, d["desc"] = parse_generic(h, link)
+    d["text"] = t
+    sep = r"[\s:]*(?:ca\.|circa|rd\.|EUR|€)?\s*"
+    d["warm"] = first([r"(?:Warmmiete|Gesamtmiete|Bruttowarmmiete|Bruttomiete|Miete warm|Warm-?miete|Gesamtkosten|Gesamtbetrag|Miete inkl\.? ?(?:NK|BK|Neben-?kosten|Heiz\w*)|Nutzungsgebühr gesamt|Pauschalmiete|warm)" + sep + r"(?P<n>" + N + r")",
+                       r"(?P<n>" + N + r")\s*(?:€|EUR|Euro)\s*(?:warm\w*|Gesamtmiete|inkl\.?|all-?in)"], t, 150, 20000)
+    d["cold"] = first([r"(?:Kaltmiete|Nettokaltmiete|Grundmiete|Nettomiete|Miete kalt|Kalt-?miete|kalt|Mietpreis|Nutzungsgebühr)" + sep + r"(?P<n>" + N + r")",
+                       r"(?P<n>" + N + r")\s*(?:€|EUR|Euro)\s*(?:netto)?(?:kalt\w*|zzgl\.?)"], t, 150, 20000)
+    if d["warm"] is None and d["cold"]:
+        nk = first([r"(?:Nebenkosten|Betriebskosten|NK-Vorauszahlung|Nebenkostenvorauszahlung)" + sep + r"(?P<n>" + N + r")"], t, 10, 1500)
+        hk = first([r"(?:Heizkosten)" + sep + r"(?P<n>" + N + r")"], t, 10, 800)
+        if nk:
+            d["warm"] = d["cold"] + nk + (hk or 0); d["warm_est"] = not hk
+    d["size"] = first([r"(?:Wohnfläche|Wohnflaeche|Größe|Fläche)\s*:?\s*(?:ca\.?|circa|rd\.)?\s*(?P<n>" + N + r")\s*(?:m²|m2|qm|m\b)",
+                       r"(?P<n>" + N + r")\s*(?:m²|m2|qm|Quadratmeter)"], d["title"] + "\n" + t, 12, 400)
+    d["rooms"] = first([r"(?P<n>\d(?:[,.]5)?)\s*-?\s*(?:Zimmer|Zi\b|Zi\.|Raum|Räume)"], d["title"], 1, 9) or \
+                 first([r"(?:Zimmer|Zimmeranzahl|Anzahl Zimmer|Räume)\s*:?\s*(?P<n>\d(?:[,.]5)?)\b",
+                        r"(?P<n>\d(?:[,.]5)?)\s*-?\s*(?:Zimmer|Zi\b|Zi\.|Raum-|Räume)"], t, 1, 9)
+    # address / plz / district
+    zone = (addr_hint + "\n" + d["title"] + "\n" + t[:5000])
+    pm = re.search(r"\b(2[0-2]\d{3})\s+Hamburg", zone) or re.search(r"Hamburg\s*\(?(2[0-2]\d{3})\b", zone) \
+         or re.search(r"\b(2[0-2]\d{3})\b", addr_hint + " " + d["title"])
+    if pm: d["plz"] = pm.group(1)
+    sm = re.search(STREET, addr_hint) or re.search(STREET + r",?\s*(?:\d{5})", zone) or re.search(STREET + r"\s*\d+", zone)
+    street = sm.group(1).strip() if sm else ""
+    d["district"] = find_district(addr_hint + " " + link + " " + d["title"]) or find_district(t[:5000]) or plz_district(d["plz"])
+    parts = [p for p in [street, (d["plz"] or "") + (" " if d["plz"] else "") + (d["district"] or "")] if p.strip()]
+    d["address"] = addr_hint or ", ".join(parts)
+    return d
+
+# ---------------------------------------------------------------- areas
+def norm(s):
+    s = s.lower().replace("ü", "u").replace("ö", "o").replace("ä", "a").replace("ß", "ss")
+    return re.sub(r"[^a-z0-9]+", " ", s)
+
+def all_districts():
+    a = S["areas"]
+    return a["top"] + a["ok"] + a["conditional"] + a["skip"]
+
+def find_district(text):
+    n = " " + norm(text) + " "
+    best = None
+    for name in sorted(all_districts(), key=len, reverse=True):
+        k = " " + norm(name).strip() + " "
+        i = n.find(k)
+        if i >= 0 and (best is None or i < best[0]): best = (i, name)
+    return best[1] if best else None
+
+def plz_district(plz):
+    return S["plz_map"].get(plz) if plz else None
+
+def classify(d):
+    """returns (verdict, reason) verdict in top/ok/unknown/skip"""
+    a, f = S["areas"], S["filters"]
+    if d["plz"] in f["skip_plz"]: return "skip", f"PLZ {d['plz']}"
+    dist = d["district"]
+    if dist in a["conditional"]:
+        rule = S["conditional_rules"].get(dist, {})
+        ok = d["plz"] in rule.get("allow_plz", []) or any(w.lower() in d["text"].lower() for w in rule.get("allow_words", []))
+        return ("ok", "") if ok else ("skip", f"{dist} (nicht Stadtpark-Nähe)")
+    if dist in a["top"]: return "top", ""
+    if dist in a["ok"]: return "ok", ""
+    if dist in a["skip"]: return ("skip", dist) if f.get("skip_other_districts", True) else ("unknown", "")
+    return "unknown", ""
+
+def check_filters(d):
+    f = S["filters"]
+    blob = d["title"] + "\n" + d["desc"] + "\n" + d["url"]
+    for w in f.get("skip_title_words", []):
+        if re.search(w, d["title"], re.I): return f"Titel '{w}'"
+    if d["size"] is not None and d["size"] > f.get("max_size", 9999): return f"{fmt(d['size'])} m² (zu groß)"
+    for w in f["skip_words"]:
+        if re.search(w, blob, re.I): return f"Stichwort '{w}'"
+    if d["rooms"] is not None and d["rooms"] < f["min_rooms"]: return f"{fmt(d['rooms'])} Zi"
+    if d["rooms"] is not None and d["rooms"] > f.get("max_rooms", 99): return f"{fmt(d['rooms'])} Zi (zu groß)"
+    if d["size"] is not None and d["size"] < f["min_size"]: return f"{fmt(d['size'])} m²"
+    if d["warm"] is not None and d["warm"] > f["max_warm"]: return f"{fmt(d['warm'])} € warm"
+    if d["warm"] is None and d["cold"] is not None and d["cold"] > f["max_cold_if_no_warm"]: return f"{fmt(d['cold'])} € kalt"
+    if d["warm"] is None and d["cold"] is None and d["price"] is not None and d["price"] > f["max_warm"]: return f"{fmt(d['price'])} €"
+    return None
+
+def fmt(v, dec=1):
+    if v is None: return "?"
+    if dec == 0: return f"{round(v):,}".replace(",", ".")
+    s = f"{v:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return s[:-2] if s.endswith(",0") else s
+
+# ---------------------------------------------------------------- push
+def notify(title, msg, link, priority=3, tags=("house",)):
+    if DRY or not TOPIC:
+        print(f"  [PUSH p{priority}] {title} | {msg.replace(chr(10), ' / ')} | {link}"); return
+    try:
+        body = json.dumps({"topic": TOPIC, "title": title[:250], "message": msg[:1500], "click": link,
+                           "priority": priority, "tags": list(tags)}).encode("utf-8")
+        urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=body,
+                               headers={"Content-Type": "application/json"}), timeout=20)
+    except Exception as e:
+        print(f"[notify failed] {e}", file=sys.stderr)
+
+def push_listing(site, d, verdict):
+    price = (("≈" if d.get("warm_est") else "") + f"{fmt(d['warm'], 0)} € warm") if d["warm"] else \
+            (f"{fmt(d['cold'], 0)} € kalt" if d["cold"] else (f"{fmt(d['price'], 0)} €" if d["price"] else "Preis ?"))
+    head = [d["district"] or "Lage ?", f"{fmt(d['rooms'])} Zi", f"{fmt(d['size'])} m²", price]
+    flags = []
+    low = (d["title"] + " " + d["desc"]).lower()
+    if re.search(r"möbliert|furnished|moebliert", low): flags.append("möbliert")
+    if re.search(r"zwischenmiete|untermiete|befristet|auf zeit|temporary|sublet", low): flags.append("befristet/Untermiete?")
+    if re.search(r"\btausch|wohnungs?swap", low): flags.append("TAUSCH?")
+    msg = "\n".join(x for x in [d["address"] or "Adresse ?", d["title"][:160],
+                                (" · ".join(flags) + "\n" if flags else "") + f"Quelle: {site['name']}"] if x)
+    prio = {"top": 3, "ok": 3, "unknown": 2}[verdict]
+    tags = {"top": ("rotating_light", "house"), "ok": ("house",), "unknown": ("grey_question", "house")}[verdict]
+    notify(" · ".join(head), msg, site.get("open_url") or d["url"], prio, tags)
+    print(f"  pushed: {' · '.join(head)} | {d['title'][:60]}")
+
+# ---------------------------------------------------------------- main
+def get_items(site, page):
+    """returns list of (id, context_or_None). mode: detail (default) | list | page"""
+    url, pat, mode = site["url"], site["link_regex"], site.get("mode", "detail")
+    ms = list(re.finditer(pat, page))
+    items, ids = [], set()
+    for i, m in enumerate(ms):
+        raw = html.unescape(m.group(1) if m.groups() else m.group(0)).strip()
+        iid = raw if mode == "page" else urllib.parse.urljoin(url, raw)
+        if iid in ids: continue
+        ids.add(iid)
+        ctx = None
+        nxt = next((x.start() for x in ms[i + 1:] if (x.group(1) if x.groups() else x.group(0)).strip() != raw), len(page))
+        if mode == "page":
+            ctx = (raw + "\n" if m.groups() else "") + to_text(page[m.end():min(nxt, m.end() + 4000)])
+        elif mode == "list":
+            s = page.rfind("<a", 0, m.start())
+            e = page.rfind("<a", 0, nxt) if nxt < len(page) else s + 40000
+            tm = re.match(r'(?is)<a[^>]*title="([^"]+)"', page[s:m.end() + 3000])
+            ctx = (html.unescape(tm.group(1)) + "\n" if tm else "") + to_text(page[s:min(max(e, s + 200), s + 40000)])[:3000]
+        items.append((iid, ctx))
+    return items
+
+def run():
+    global S
+    S = json.load(open(SETTINGS_FILE, encoding="utf-8"))
     sites = json.load(open(SITES_FILE, encoding="utf-8"))
     seen = json.load(open(SEEN_FILE, encoding="utf-8")) if os.path.exists(SEEN_FILE) else {}
-    first_run = not seen
+    only = os.environ.get("ONLY_SITE")
     changed = False
-    for s in sites:
-        name, url, pattern = s["name"], s["url"], s["link_regex"]
+    for site in sites:
+        name = site["name"]
+        if only and only.lower() not in name.lower(): continue
+        if site.get("disabled"): continue
         try:
-            page = fetch(url)
+            page = fetch(site["url"])
         except Exception as e:
             print(f"[{name}] fetch failed: {e}", file=sys.stderr); continue
-        links = []
-        for m in re.finditer(pattern, page):
-            link = urllib.parse.urljoin(url, html.unescape(m.group(0)))
-            if link not in links:
-                links.append(link)
-        if not links:
-            print(f"[{name}] no listing links found – check link_regex", file=sys.stderr); continue
+        items = get_items(site, page)
+        if not items:
+            print(f"[{name}] no listings found – check link_regex", file=sys.stderr); continue
         known = set(seen.get(name, []))
-        new = [l for l in links if l not in known]
-        print(f"[{name}] {len(links)} listings, {len(new)} new")
-        if new and name in seen and not first_run:
-            if s.get("open_url"):
-                notify(f"Neue Wohnung: {name}", f"{len(new)} neue Anzeige(n) – jetzt ansehen", s["open_url"])
-            else:
-                for l in new[:5]:
-                    slug = l.rstrip("/").split("/")[-1].replace("-", " ")[:120]
-                    notify(f"Neue Wohnung: {name}", slug, l)
-        if new or name not in seen:
-            seen[name] = sorted(known | set(links))
+        new = [it for it in items if it[0] not in known]
+        if os.environ.get("TEST_ALL"): new = items[:int(os.environ.get("TEST_ALL"))]
+        print(f"[{name}] {len(items)} listings, {len(new)} new")
+        if new and (name in seen or os.environ.get("TEST_ALL")):
+            for iid, ctx in new[: site.get("max_new", 8)]:
+                try:
+                    d = extract(site, iid, ctx)
+                except Exception as e:
+                    print(f"  [{name}] could not read {iid}: {e}", file=sys.stderr)
+                    notify(f"Neue Wohnung: {name}", "Details nicht lesbar – bitte ansehen", site.get("open_url") or iid, 3)
+                    continue
+                sw = [w for w in site.get("skip_words", []) if re.search(w, d["text"], re.I)]
+                if sw:
+                    print(f"  skip (site word {sw[0]}): {d['title'][:70]}"); continue
+                verdict, why = classify(d)
+                why = why or check_filters(d)
+                if verdict == "skip" or why:
+                    print(f"  skip ({why}): {d['title'][:70]} | {iid}")
+                    continue
+                push_listing(site, d, verdict)
+                time.sleep(0.5)
+        if not os.environ.get("TEST_ALL") and (new or name not in seen):
+            seen[name] = sorted(known | {it[0] for it in items})
             changed = True
     if changed:
         json.dump(seen, open(SEEN_FILE, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
 if __name__ == "__main__":
-    main()
+    try:
+        run()
+    except Exception as e:
+        print(f"[unexpected error] {e}", file=sys.stderr)
+    sys.exit(0)
