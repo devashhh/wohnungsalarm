@@ -1,12 +1,12 @@
 [
  {
-  "name": "Kleinanzeigen Hamburg",
-  "url": "https://www.kleinanzeigen.de/s-wohnung-mieten/hamburg/preis::1500/c203l9409",
+  "name": "Kleinanzeigen Hamburg (ohne Tausch)",
+  "url": "https://www.kleinanzeigen.de/s-wohnung-mieten/hamburg/preis::1500/c203l9409+wohnung_mieten.swap_s:nein",
   "link_regex": "/s-anzeige/[a-z0-9\\-]+/[0-9]+-203-[0-9]+"
  },
  {
-  "name": "WG-Gesucht Wohnungen",
-  "url": "https://www.wg-gesucht.de/wohnungen-in-Hamburg.55.2.1.0.html",
+  "name": "WG-Gesucht (unbefristet)",
+  "url": "https://www.wg-gesucht.de/wohnungen-in-Hamburg.55.2.1.0.html?offer_filter=1&city_id=55&sort_order=0&noDeact=1&categories%5B%5D=2&rent_types%5B%5D=2&rMax=1500",
   "link_regex": "/wohnungen-in-Hamburg-[A-Za-z\\-]+\\.[0-9]+\\.html"
  },
  {
