@@ -75,6 +75,8 @@ def parse_wggesucht(h):
     facts = " ".join(clean(x) + ";" for x in re.findall(r'(?is)class="key_fact_detail">(.*?)</b>', h))
     addr = clean(g(r'(?is)Adresse\s*</h2>.*?<span class="section_panel_detail">(.*?)</span>'))
     desc = clean(g(r'(?is)id="ad_description_text">(.*?)<div class="row'))[:5000]
+    bis = re.search(r"frei bis:\s*(?:<[^>]+>\s*)*(\d\d\.\d\d\.\d{4})", h)
+    if bis: desc = f"[befristet bis {bis.group(1)}] " + desc
     t = f"{title}\nAdresse: {addr}\n{facts}\n{desc}"
     return title, t, title + "\n" + desc, addr
 
@@ -269,7 +271,13 @@ def run():
                 if verdict == "skip" or why:
                     print(f"  skip ({why}): {d['title'][:70]} | {iid}")
                     continue
+                key = norm(d["title"])[:80] + "|" + (d["district"] or "") + "|" + fmt(d["size"])
+                pushed = seen.setdefault("_pushed", [])
+                if d["title"] and key in pushed:
+                    print(f"  skip (schon gemeldet): {d['title'][:70]}"); continue
                 push_listing(site, d, verdict)
+                if d["title"]:
+                    pushed.append(key); del pushed[:-500]; changed = True
                 time.sleep(0.5)
         if not os.environ.get("TEST_ALL") and (new or name not in seen):
             seen[name] = sorted(known | {it[0] for it in items})
