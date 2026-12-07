@@ -97,6 +97,7 @@ def extract(site, link, page_ctx=None):
             d["title"], t, d["desc"], addr_hint = parse_wggesucht(h)
         else:
             d["title"], t, d["desc"] = parse_generic(h, link)
+            if not d["title"]: d["title"] = t.strip().split("\n")[0][:150]
     d["text"] = t
     sep = r"[\s:]*(?:ca\.|circa|rd\.|EUR|€)?\s*"
     d["warm"] = first([r"(?:Warmmiete|Gesamtmiete|Bruttowarmmiete|Bruttomiete|Miete warm|Warm-?miete|Gesamtkosten|Gesamtbetrag|Miete inkl\.? ?(?:NK|BK|Neben-?kosten|Heiz\w*)|Nutzungsgebühr gesamt|Pauschalmiete|warm)" + sep + r"(?P<n>" + N + r")",
@@ -111,7 +112,7 @@ def extract(site, link, page_ctx=None):
     d["size"] = first([r"(?:Wohnfläche|Wohnflaeche|Größe|Fläche)\s*:?\s*(?:ca\.?|circa|rd\.)?\s*(?P<n>" + N + r")\s*(?:m²|m2|qm|m\b)",
                        r"(?P<n>" + N + r")\s*(?:m²|m2|qm|Quadratmeter)"], d["title"] + "\n" + t, 12, 400)
     d["rooms"] = first([r"(?P<n>\d(?:[,.]5)?)\s*-?\s*(?:Zimmer|Zi\b|Zi\.|Raum|Räume)"], d["title"], 1, 9) or \
-                 first([r"(?:Zimmer|Zimmeranzahl|Anzahl Zimmer|Räume)\s*:?\s*(?P<n>\d(?:[,.]5)?)\b",
+                 first([r"(?:Zimmer|Zimmeranzahl|Anzahl Zimmer|Räume)(?:\s*:\s*|\s+)(?P<n>\d(?:[,.]50?)?)\b",
                         r"(?P<n>\d(?:[,.]5)?)\s*-?\s*(?:Zimmer|Zi\b|Zi\.|Raum-|Räume)"], t, 1, 9)
     # address / plz / district
     zone = (addr_hint + "\n" + d["title"] + "\n" + t[:5000])
@@ -244,6 +245,7 @@ def run():
         name = site["name"]
         if only and only.lower() not in name.lower(): continue
         if site.get("disabled"): continue
+        if "immowelt" in site["url"]: time.sleep(1.5)   # be gentle with Immowelt
         try:
             page = fetch(site["url"])
         except Exception as e:
