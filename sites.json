@@ -16,6 +16,78 @@
   "mode": "list"
  },
  {
+  "name": "Immowelt Winterhude",
+  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/winterhude-22297/nbh2de91294272",
+  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+  "mode": "list"
+ },
+ {
+  "name": "Immowelt Eppendorf",
+  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/eppendorf-20251/nbh2de91297443",
+  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+  "mode": "list"
+ },
+ {
+  "name": "Immowelt Eimsbüttel (Bezirk)",
+  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/eimsbuttel-22457/ad09de71",
+  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+  "mode": "list"
+ },
+ {
+  "name": "Immowelt Hoheluft-Ost",
+  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/hoheluft-ost-20251/nbh2de91298557",
+  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+  "mode": "list"
+ },
+ {
+  "name": "Immowelt Hoheluft-West",
+  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/hoheluft-west-20253/nbh2de91298560",
+  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+  "mode": "list"
+ },
+ {
+  "name": "Immowelt Uhlenhorst",
+  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/uhlenhorst-22087/nbh2de91295506",
+  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+  "mode": "list"
+ },
+ {
+  "name": "Immowelt Lokstedt",
+  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/lokstedt-22529/nbh2de91297466",
+  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+  "mode": "list"
+ },
+ {
+  "name": "Immowelt Harvestehude",
+  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/harvestehude-20149/nbh2de91297450",
+  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+  "mode": "list"
+ },
+ {
+  "name": "Immowelt Rotherbaum",
+  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/rotherbaum-20146/nbh2de91297552",
+  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+  "mode": "list"
+ },
+ {
+  "name": "Immowelt Barmbek-Nord",
+  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/barmbek-nord-22307/nbh2de91297438",
+  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+  "mode": "list"
+ },
+ {
+  "name": "Immowelt Barmbek-Süd",
+  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/barmbek-sud-22083/nbh2de91295272",
+  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+  "mode": "list"
+ },
+ {
+  "name": "Immowelt Ottensen",
+  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/ottensen-21129/nbh2de91297546",
+  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+  "mode": "list"
+ },
+ {
   "name": "ohne-makler Hamburg",
   "url": "https://www.ohne-makler.net/immobilien/wohnung-mieten/hamburg/",
   "link_regex": "/immobilie/[a-z0-9]{6}/"
@@ -61,5 +133,18 @@
   "link_regex": "id=\"cc-m-header-[0-9]+\">([^<]+)",
   "mode": "page",
   "open_url": "https://www.immobilien-baumgarte.de/objekte-vermietung-1/wohnen/"
+ },
+ {
+  "name": "GGI Gebr. Geist (IS24-Portal)",
+  "url": "https://portal.immobilienscout24.de/ergebnisliste/17575537",
+  "link_regex": "/expose/17575537/[0-9]+/[0-9]+/[0-9]+"
+ },
+ {
+  "name": "Schmidt & Bethge",
+  "url": "https://www.sub-i.de/immobilienmakler/immobilienangebot/",
+  "link_regex": "/immobilienmakler/immobilienangebot/[a-z0-9-]{15,}/",
+  "skip_words": [
+   "Kaufpreis"
+  ]
  }
 ]
