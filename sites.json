@@ -146,5 +146,17 @@
   "skip_words": [
    "Kaufpreis"
   ]
+ },
+ {
+  "name": "Wichern Baugesellschaft",
+  "url": "https://wichernbau.de/vermietung/",
+  "link_regex": "https://wichernbau\\.de/property/[a-z0-9-]+/"
+ },
+ {
+  "name": "Rebien Wohnungsbau (Seitenänderung)",
+  "url": "https://www.wobau-rebien.de/aktuelle-angebote.html",
+  "mode": "watch",
+  "link_regex": "(?is)<main\\b.*?</main>",
+  "open_url": "https://www.wobau-rebien.de/aktuelle-angebote.html"
  }
 ]
