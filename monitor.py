@@ -3,6 +3,7 @@
 Checks listing pages, opens each NEW listing, reads price / size / rooms / address,
 applies the filters in settings.json and sends a push via ntfy.sh.
 Never crashes the workflow (no GitHub failure e-mails)."""
+import hashlib
 import json, os, re, sys, html, time, urllib.request, urllib.parse
 
 SITES_FILE, SEEN_FILE, SETTINGS_FILE = "sites.json", "seen.json", "settings.json"
@@ -214,7 +215,14 @@ def push_listing(site, d, verdict):
 # ---------------------------------------------------------------- main
 def get_items(site, page):
     """returns list of (id, context_or_None). mode: detail (default) | list | page"""
-    url, pat, mode = site["url"], site["link_regex"], site.get("mode", "detail")
+    url, pat, mode = site["url"], site.get("link_regex", ""), site.get("mode", "detail")
+    if mode == "watch":   # no listing structure known: fingerprint the main content and report any change
+        m = re.search(pat or r"(?is)<main\b.*?</main>", page)
+        txt = to_text(m.group(0) if m else page)
+        for w in site.get("ignore_text", []): txt = re.sub(w, " ", txt)
+        txt = re.sub(r"\s+", " ", txt).strip()
+        links = " ".join(sorted(set(re.findall(r'(?:href|src)="([^"]+)"', m.group(0) if m else page))))
+        return [("watch:" + hashlib.sha1((txt + "|" + links).encode("utf-8")).hexdigest()[:16], txt or "(neue Bilder/Links)")]
     ms = list(re.finditer(pat, page))
     items, ids = [], set()
     for i, m in enumerate(ms):
@@ -257,6 +265,12 @@ def run():
         new = [it for it in items if it[0] not in known]
         if os.environ.get("TEST_ALL"): new = items[:int(os.environ.get("TEST_ALL"))]
         print(f"[{name}] {len(items)} listings, {len(new)} new")
+        if site.get("mode") == "watch":
+            if new and name in seen:
+                notify(f"Neu bei {name}", "Seite hat sich geändert: " + new[0][1][:300], site.get("open_url") or site["url"], 3)
+            if new or name not in seen:
+                seen[name] = [new[0][0] if new else items[0][0]]; changed = True
+            continue
         if new and (name in seen or os.environ.get("TEST_ALL")):
             for iid, ctx in new[: site.get("max_new", 8)]:
                 try:
