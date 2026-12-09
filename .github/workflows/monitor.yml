@@ -1,10 +1,12 @@
 name: Wohnungs-Alarm
+# Runs as a chain: each run watches for ~50 min, then starts the next one itself (06:00–22:00 Berlin).
+# cron-job.org (hourly) is only a watchdog that restarts the chain if it ever breaks.
+# The concurrency group guarantees that only ONE run is active at a time (no race on seen.json).
 on:
-  schedule:
-    - cron: "3 5-21 * * *"   # backup: once per hour; each run keeps watching for ~50 minutes
   workflow_dispatch: {}
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: wohnungsalarm
   cancel-in-progress: false
@@ -33,3 +35,15 @@ jobs:
         run: |
           git add seen.json
           git diff --cached --quiet || (git commit -m "update seen listings" && (git push || (git pull --rebase -X theirs && git push) || true))
+      - name: Start next run (chain)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          H=$(TZ=Europe/Berlin date +%-H)
+          if [ "$H" -ge 6 ] && [ "$H" -lt 22 ]; then
+            gh workflow run "${{ github.workflow }}" --ref "${{ github.ref_name }}" && echo "next run queued"
+          else
+            echo "night pause – watchdog restarts at 06:00"
+          fi
