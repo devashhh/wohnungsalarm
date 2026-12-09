@@ -242,64 +242,124 @@ def get_items(site, page):
         items.append((iid, ctx))
     return items
 
+BLOCK_UNTIL = {}   # host -> time until which we pause (bot protection hit)
+
+def default_interval(site):
+    """seconds between checks of a site in loop mode"""
+    if "interval" in site: return site["interval"]
+    u = site["url"]
+    if "kleinanzeigen" in u: return 60
+    if "wg-gesucht" in u: return 90
+    if "immowelt" in u: return 90 if "/nbh" not in u and "/ad09" not in u else 300
+    return 600
+
+def check_site(site, seen, only=None):
+    changed = False
+    name = site["name"]
+    if only and only.lower() not in name.lower(): return changed
+    if site.get("disabled"): return changed
+    host = urllib.parse.urlparse(site["url"]).netloc
+    if BLOCK_UNTIL.get(host, 0) > time.time(): return changed
+    if "immowelt" in site["url"]: time.sleep(1.5)   # be gentle with Immowelt
+    try:
+        page = fetch(site["url"])
+    except Exception as e:
+        print(f"[{name}] fetch failed: {e}", file=sys.stderr); return changed
+    if "captcha-delivery" in page or "geo.captcha" in page:
+        BLOCK_UNTIL[host] = time.time() + 900
+        print(f"[{name}] bot protection – pausing {host} for 15 min", file=sys.stderr); return changed
+    items = get_items(site, page)
+    if not items:
+        print(f"[{name}] no listings found – check link_regex", file=sys.stderr); return changed
+    known = set(seen.get(name, []))
+    new = [it for it in items if it[0] not in known]
+    if os.environ.get("TEST_ALL"): new = items[:int(os.environ.get("TEST_ALL"))]
+    print(f"[{name}] {len(items)} listings, {len(new)} new")
+    if site.get("mode") == "watch":
+        if new and name in seen:
+            notify(f"Neu bei {name}", "Seite hat sich geändert: " + new[0][1][:300], site.get("open_url") or site["url"], 3)
+        if new or name not in seen:
+            seen[name] = [new[0][0] if new else items[0][0]]; changed = True
+        return changed
+    if new and (name in seen or os.environ.get("TEST_ALL")):
+        for iid, ctx in new[: site.get("max_new", 8)]:
+            try:
+                d = extract(site, iid, ctx)
+            except Exception as e:
+                print(f"  [{name}] could not read {iid}: {e}", file=sys.stderr)
+                notify(f"Neue Wohnung: {name}", "Details nicht lesbar – bitte ansehen", site.get("open_url") or iid, 3)
+                continue
+            sw = [w for w in site.get("skip_words", []) if re.search(w, d["text"], re.I)]
+            if sw:
+                print(f"  skip (site word {sw[0]}): {d['title'][:70]}"); continue
+            verdict, why = classify(d)
+            why = why or check_filters(d)
+            if verdict == "skip" or why:
+                print(f"  skip ({why}): {d['title'][:70]} | {iid}")
+                continue
+            key = norm(d["title"])[:80] + "|" + (d["district"] or "") + "|" + fmt(d["size"])
+            pushed = seen.setdefault("_pushed", [])
+            if d["title"] and key in pushed:
+                print(f"  skip (schon gemeldet): {d['title'][:70]}"); continue
+            push_listing(site, d, verdict)
+            if d["title"]:
+                pushed.append(key); del pushed[:-500]; changed = True
+            time.sleep(0.5)
+    if not os.environ.get("TEST_ALL") and (new or name not in seen):
+        seen[name] = sorted(known | {it[0] for it in items})
+        changed = True
+    return changed
+
+def save_seen(seen):
+    json.dump(seen, open(SEEN_FILE, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+
+def git_save():
+    """commit + push seen.json during long runs (only when GIT_SAVE=1, i.e. inside GitHub Actions)"""
+    if os.environ.get("GIT_SAVE") != "1": return
+    import subprocess
+    sh = lambda c: subprocess.run(c, shell=True, capture_output=True, text=True)
+    sh('git add seen.json')
+    if sh('git diff --cached --quiet').returncode == 0: return
+    sh('git commit -m "update seen listings"')
+    if sh('git push').returncode != 0:
+        sh('git pull --rebase -X theirs && git push')
+
 def run():
     global S
     S = json.load(open(SETTINGS_FILE, encoding="utf-8"))
     sites = json.load(open(SITES_FILE, encoding="utf-8"))
     seen = json.load(open(SEEN_FILE, encoding="utf-8")) if os.path.exists(SEEN_FILE) else {}
     only = os.environ.get("ONLY_SITE")
-    changed = False
-    for site in sites:
-        name = site["name"]
-        if only and only.lower() not in name.lower(): continue
-        if site.get("disabled"): continue
-        if "immowelt" in site["url"]: time.sleep(1.5)   # be gentle with Immowelt
-        try:
-            page = fetch(site["url"])
-        except Exception as e:
-            print(f"[{name}] fetch failed: {e}", file=sys.stderr); continue
-        items = get_items(site, page)
-        if not items:
-            print(f"[{name}] no listings found – check link_regex", file=sys.stderr); continue
-        known = set(seen.get(name, []))
-        new = [it for it in items if it[0] not in known]
-        if os.environ.get("TEST_ALL"): new = items[:int(os.environ.get("TEST_ALL"))]
-        print(f"[{name}] {len(items)} listings, {len(new)} new")
-        if site.get("mode") == "watch":
-            if new and name in seen:
-                notify(f"Neu bei {name}", "Seite hat sich geändert: " + new[0][1][:300], site.get("open_url") or site["url"], 3)
-            if new or name not in seen:
-                seen[name] = [new[0][0] if new else items[0][0]]; changed = True
-            continue
-        if new and (name in seen or os.environ.get("TEST_ALL")):
-            for iid, ctx in new[: site.get("max_new", 8)]:
-                try:
-                    d = extract(site, iid, ctx)
-                except Exception as e:
-                    print(f"  [{name}] could not read {iid}: {e}", file=sys.stderr)
-                    notify(f"Neue Wohnung: {name}", "Details nicht lesbar – bitte ansehen", site.get("open_url") or iid, 3)
-                    continue
-                sw = [w for w in site.get("skip_words", []) if re.search(w, d["text"], re.I)]
-                if sw:
-                    print(f"  skip (site word {sw[0]}): {d['title'][:70]}"); continue
-                verdict, why = classify(d)
-                why = why or check_filters(d)
-                if verdict == "skip" or why:
-                    print(f"  skip ({why}): {d['title'][:70]} | {iid}")
-                    continue
-                key = norm(d["title"])[:80] + "|" + (d["district"] or "") + "|" + fmt(d["size"])
-                pushed = seen.setdefault("_pushed", [])
-                if d["title"] and key in pushed:
-                    print(f"  skip (schon gemeldet): {d['title'][:70]}"); continue
-                push_listing(site, d, verdict)
-                if d["title"]:
-                    pushed.append(key); del pushed[:-500]; changed = True
-                time.sleep(0.5)
-        if not os.environ.get("TEST_ALL") and (new or name not in seen):
-            seen[name] = sorted(known | {it[0] for it in items})
-            changed = True
-    if changed:
-        json.dump(seen, open(SEEN_FILE, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    loop_min = float(os.environ.get("LOOP_MINUTES", "0") or 0)
+    if loop_min <= 0:     # single pass (old behaviour)
+        changed = False
+        for site in sites:
+            changed |= check_site(site, seen, only)
+        if changed: save_seen(seen)
+        return
+    # loop mode: fast sources often, slow sources rarely, for loop_min minutes
+    end = time.time() + loop_min * 60
+    last = {}
+    last_git = time.time()
+    dirty = False
+    rnd = 0
+    while time.time() < end:
+        rnd += 1
+        t0 = time.time()
+        for site in sites:
+            if time.time() >= end: break
+            if t0 - last.get(site["name"], 0) < default_interval(site) - 5: continue
+            last[site["name"]] = time.time()
+            try:
+                if check_site(site, seen, only):
+                    save_seen(seen); dirty = True
+            except Exception as e:
+                print(f"[{site['name']}] error: {e}", file=sys.stderr)
+        if dirty and time.time() - last_git > 600:
+            git_save(); last_git = time.time(); dirty = False
+        print(f"-- round {rnd} done in {time.time()-t0:.0f}s", flush=True)
+        time.sleep(max(5, 30 - (time.time() - t0)))
+    save_seen(seen)
 
 if __name__ == "__main__":
     try:
