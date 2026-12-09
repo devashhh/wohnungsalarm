@@ -242,14 +242,16 @@ def get_items(site, page):
         items.append((iid, ctx))
     return items
 
+import threading
+LOCK = threading.Lock()
 BLOCK_UNTIL = {}   # host -> time until which we pause (bot protection hit)
 
 def default_interval(site):
     """seconds between checks of a site in loop mode"""
     if "interval" in site: return site["interval"]
     u = site["url"]
-    if "kleinanzeigen" in u: return 60
-    if "wg-gesucht" in u: return 90
+    if "kleinanzeigen" in u: return 45
+    if "wg-gesucht" in u: return 60
     if "immowelt" in u: return 90 if "/nbh" not in u and "/ad09" not in u else 300
     return 600
 
@@ -298,12 +300,14 @@ def check_site(site, seen, only=None):
                 print(f"  skip ({why}): {d['title'][:70]} | {iid}")
                 continue
             key = norm(d["title"])[:80] + "|" + (d["district"] or "") + "|" + fmt(d["size"])
-            pushed = seen.setdefault("_pushed", [])
-            if d["title"] and key in pushed:
+            with LOCK:   # fast + slow thread share the duplicate list
+                pushed = seen.setdefault("_pushed", [])
+                dup = bool(d["title"]) and key in pushed
+                if d["title"] and not dup:
+                    pushed.append(key); del pushed[:-500]; changed = True
+            if dup:
                 print(f"  skip (schon gemeldet): {d['title'][:70]}"); continue
             push_listing(site, d, verdict)
-            if d["title"]:
-                pushed.append(key); del pushed[:-500]; changed = True
             time.sleep(0.5)
     if not os.environ.get("TEST_ALL") and (new or name not in seen):
         seen[name] = sorted(known | {it[0] for it in items})
@@ -311,7 +315,11 @@ def check_site(site, seen, only=None):
     return changed
 
 def save_seen(seen):
-    json.dump(seen, open(SEEN_FILE, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    with LOCK:
+        data = json.dumps(seen, indent=1, ensure_ascii=False)
+        tmp = SEEN_FILE + ".tmp"
+        open(tmp, "w", encoding="utf-8").write(data)
+        os.replace(tmp, SEEN_FILE)   # atomic: never a half-written file
 
 def git_save():
     """commit + push seen.json during long runs (only when GIT_SAVE=1, i.e. inside GitHub Actions)"""
@@ -337,28 +345,34 @@ def run():
             changed |= check_site(site, seen, only)
         if changed: save_seen(seen)
         return
-    # loop mode: fast sources often, slow sources rarely, for loop_min minutes
+    # loop mode: two threads – fast portals (Kleinanzeigen/WG-Gesucht/Immowelt) and slow sites (agents,
+    # property managers) – so a slow site never delays a fast check.
     end = time.time() + loop_min * 60
-    last = {}
+    state = {"dirty": False}
+    def worker(group, tag):
+        last, rnd = {}, 0
+        while time.time() < end:
+            rnd += 1; t0 = time.time()
+            for site in group:
+                if time.time() >= end: break
+                if t0 - last.get(site["name"], 0) < default_interval(site) - 3: continue
+                last[site["name"]] = time.time()
+                try:
+                    if check_site(site, seen, only):
+                        save_seen(seen); state["dirty"] = True
+                except Exception as e:
+                    print(f"[{site['name']}] error: {e}", file=sys.stderr)
+            print(f"-- {tag} round {rnd}: {time.time()-t0:.0f}s", flush=True)
+            time.sleep(max(3, 15 - (time.time() - t0)))
+    fast = [x for x in sites if default_interval(x) <= 120]
+    slow = [x for x in sites if default_interval(x) > 120]
+    th = [threading.Thread(target=worker, args=(g, t), daemon=True) for g, t in ((fast, "fast"), (slow, "slow"))]
+    for t in th: t.start()
     last_git = time.time()
-    dirty = False
-    rnd = 0
-    while time.time() < end:
-        rnd += 1
-        t0 = time.time()
-        for site in sites:
-            if time.time() >= end: break
-            if t0 - last.get(site["name"], 0) < default_interval(site) - 5: continue
-            last[site["name"]] = time.time()
-            try:
-                if check_site(site, seen, only):
-                    save_seen(seen); dirty = True
-            except Exception as e:
-                print(f"[{site['name']}] error: {e}", file=sys.stderr)
-        if dirty and time.time() - last_git > 600:
-            git_save(); last_git = time.time(); dirty = False
-        print(f"-- round {rnd} done in {time.time()-t0:.0f}s", flush=True)
-        time.sleep(max(5, 30 - (time.time() - t0)))
+    while any(t.is_alive() for t in th):
+        time.sleep(5)
+        if state["dirty"] and time.time() - last_git > 600:
+            state["dirty"] = False; git_save(); last_git = time.time()
     save_seen(seen)
 
 if __name__ == "__main__":
