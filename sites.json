@@ -88,6 +88,18 @@
   "mode": "list"
  },
  {
+  "name": "Immowelt Stellingen",
+  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/stellingen-22527/nbh2de91294226",
+  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+  "mode": "list"
+ },
+ {
+  "name": "Immowelt Alsterdorf",
+  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/alsterdorf-22297/nbh2de91297433",
+  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+  "mode": "list"
+ },
+ {
   "name": "ohne-makler Hamburg",
   "url": "https://www.ohne-makler.net/immobilien/wohnung-mieten/hamburg/",
   "link_regex": "/immobilie/[a-z0-9]{6}/"
