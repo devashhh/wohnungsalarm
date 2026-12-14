@@ -1102,10 +1102,13 @@
   "wohnung zur miete hamburg 710 2 zimmer 59 m 1 geschoss frei ab sofort|Niendorf|59",
   "wohnung zur miete hamburg 850 2 zimmer 65 5 m geschoss 2 4 frei ab 01 02 2027|Winterhude|65,5",
   "wohnung zur miete hamburg 1 350 2 zimmer 62 m geschoss 1 2 frei ab sofort|Alsterdorf|62",
-  "wohnung zur miete hamburg 609 3 zimmer 64 5 m geschoss 3 4 frei ab sofort|Barmbek-Nord|64,5"
+  "wohnung zur miete hamburg 609 3 zimmer 64 5 m geschoss 3 4 frei ab sofort|Barmbek-Nord|64,5",
+  "wohnung zur miete hamburg 930 2 5 zimmer 62 m geschoss 4 4 frei ab sofort|Winterhude|62",
+  "wohnung zur miete hamburg 1 200 3 zimmer 75 m geschoss 2 4 frei ab 01 03 2027|Lokstedt|75"
  ],
  "Immowelt Winterhude": [
   "https://www.immowelt.de/expose/029692a1-1c0f-4c5c-b1fb-5b31498f9e64",
+  "https://www.immowelt.de/expose/04cff130-e03a-4b47-a251-edcc8fb1e6c7",
   "https://www.immowelt.de/expose/10492195-3605-433f-a8c0-c03187818ed9",
   "https://www.immowelt.de/expose/18da62a6-bd23-4671-8dfb-45a932c7ca0f",
   "https://www.immowelt.de/expose/1a676d7e-5b1a-40cd-9782-5cbb07329230",
@@ -1479,6 +1482,7 @@
   "https://www.immowelt.de/expose/ed331563-defd-455d-9b29-8715b8f3b1d9",
   "https://www.immowelt.de/expose/edc323ed-eb82-4e56-8489-d8c3b1e0d4c7",
   "https://www.immowelt.de/expose/f20fe6f7-cc3b-4b81-a4cf-57842239d509",
+  "https://www.immowelt.de/expose/f4df208e-b3d5-4449-b29f-1de9b8714446",
   "https://www.immowelt.de/expose/f79a058c-1292-4e8f-a8c1-aa5e46a1610a"
  ],
  "Immowelt Harvestehude": [
@@ -1672,6 +1676,7 @@
   "https://www.immowelt.de/expose/eb803b58-0136-4aa8-9294-e0547378650f",
   "https://www.immowelt.de/expose/ef1a86c0-21e6-4e78-9c2c-4f9e75772257",
   "https://www.immowelt.de/expose/f643fd9c-ec5c-49ac-ac70-a3bb9336fa4e",
+  "https://www.immowelt.de/expose/f9f90e5b-2090-4f5d-8788-3f902bfde8fd",
   "https://www.immowelt.de/expose/fc5d32bc-ce99-403f-9735-dec924d10f58",
   "https://www.immowelt.de/expose/fca91343-aeb8-4fd6-969a-3956e6756caa",
   "https://www.immowelt.de/expose/fe29dbab-8cca-481a-823f-2745492e065f",
