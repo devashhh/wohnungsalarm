@@ -1191,7 +1191,8 @@
   "wohnung zur miete hamburg 899 3 zimmer 62 m geschoss 1 6 frei ab 01 01 2027|Eppendorf|62",
   "2 5 zimmer wohnung gegenuber elbe einkaufszentrum|Osdorf|63",
   "gepflegte 3 zimmer wohnung zur miete in hannover wettbergen||78,8",
-  "wohnung zur miete hamburg 1 188 3 zimmer 72 m geschoss 2 5 frei ab 01 02 2027|Uhlenhorst|72"
+  "wohnung zur miete hamburg 1 188 3 zimmer 72 m geschoss 2 5 frei ab 01 02 2027|Uhlenhorst|72",
+  "wohnung zur miete hamburg 781 3 zimmer 65 1 m frei ab 01 01 2027|Lokstedt|65,1"
  ],
  "Immowelt Winterhude": [
   "https://www.immowelt.de/expose/029692a1-1c0f-4c5c-b1fb-5b31498f9e64",
@@ -1258,6 +1259,7 @@
   "https://www.immowelt.de/expose/ddc630d9-2779-425a-bdbd-319503769ff9",
   "https://www.immowelt.de/expose/e4235b0e-3a9f-4c7c-a73e-14fced75c87e",
   "https://www.immowelt.de/expose/e4617a66-ac8d-42d4-a559-b845e1b32afe",
+  "https://www.immowelt.de/expose/e8c54d5f-41ef-47ca-acfa-d0120073efab",
   "https://www.immowelt.de/expose/ea320db6-7100-4146-953e-e84a1154f29a",
   "https://www.immowelt.de/expose/eb7559a6-09f6-4a00-8b6d-5a23fb56832e",
   "https://www.immowelt.de/expose/ebdf25ac-34ea-4a5e-b459-84e33e89cb79",
@@ -1326,7 +1328,8 @@
   "https://www.immowelt.de/expose/f0ceac32-b1a0-4698-b21e-639b917d7946",
   "https://www.immowelt.de/expose/f127e5d6-3a1a-4d71-a69a-382a82130e5e",
   "https://www.immowelt.de/expose/fbd2b681-847b-44cd-a5d6-86b77a34e362",
-  "https://www.immowelt.de/expose/fc96df81-44fa-4fdd-b746-28491559cd9e"
+  "https://www.immowelt.de/expose/fc96df81-44fa-4fdd-b746-28491559cd9e",
+  "https://www.immowelt.de/expose/ffd2d5a8-d904-4835-818c-5bb0a967c726"
  ],
  "Immowelt Eimsbüttel (Bezirk)": [
   "https://www.immowelt.de/expose/0ab85d20-e559-4e17-b198-3bfe8df00369",
@@ -1567,6 +1570,7 @@
   "https://www.immowelt.de/expose/32a54d52-5cda-4830-a423-1467d888a49b",
   "https://www.immowelt.de/expose/34334a9a-b631-45cf-9003-f583c0dcfd35",
   "https://www.immowelt.de/expose/398e2351-a123-4be2-a736-aa6c96f104ba",
+  "https://www.immowelt.de/expose/55074a21-5673-4343-be1c-be0e5832b444",
   "https://www.immowelt.de/expose/59ecaffa-24c3-4e78-9642-ff5fda521294",
   "https://www.immowelt.de/expose/6d63fe03-4f7b-487b-927a-c0a4da24575a",
   "https://www.immowelt.de/expose/710fd2dd-42d4-4457-b6d8-6d7348fd3112",
