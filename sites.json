@@ -107,7 +107,11 @@
  {
   "name": "Wentzel Dr.",
   "url": "https://wentzel-dr.de/immobilien/",
-  "link_regex": "https://wentzel-dr\\.de/immobilie/[a-z0-9%\\-]+/"
+  "link_regex": "https://wentzel-dr\\.de/immobilie/[a-z0-9%\\-]+/",
+  "skip_words": [
+   "Hannover",
+   "\\b30\\d{3}\\b"
+  ]
  },
  {
   "name": "Stark Immobilien",
@@ -147,11 +151,6 @@
   "open_url": "https://www.immobilien-baumgarte.de/objekte-vermietung-1/wohnen/"
  },
  {
-  "name": "GGI Gebr. Geist (IS24-Portal)",
-  "url": "https://portal.immobilienscout24.de/ergebnisliste/17575537",
-  "link_regex": "/expose/17575537/[0-9]+/[0-9]+/[0-9]+"
- },
- {
   "name": "Schmidt & Bethge",
   "url": "https://www.sub-i.de/immobilienmakler/immobilienangebot/",
   "link_regex": "/immobilienmakler/immobilienangebot/[a-z0-9-]{15,}/",
@@ -170,5 +169,38 @@
   "mode": "watch",
   "link_regex": "(?is)<main\\b.*?</main>",
   "open_url": "https://www.wobau-rebien.de/aktuelle-angebote.html"
+ },
+ {
+  "name": "Gladigau Immobilien",
+  "url": "https://gladigau-immobilien.de/immobilien/?vermarktungsart%5B%5D=miete&objektart%5B%5D=wohnung",
+  "link_regex": "https://gladigau-immobilien\\.de/immobilie/[0-9]+-[a-z0-9-]+/"
+ },
+ {
+  "name": "Gerd Hammers (Seitenänderung)",
+  "url": "https://gerdhammers.de/aktuelle-angebote/",
+  "mode": "watch",
+  "link_regex": "(?is)<div class=\"entry-content.*?(?=<footer)",
+  "open_url": "https://gerdhammers.de/aktuelle-angebote/"
+ },
+ {
+  "name": "Wittlinger Immobilien (Seitenänderung)",
+  "url": "https://www.wittlinger-immobilien.de/immobilien/",
+  "mode": "watch",
+  "link_regex": "(?is)<main\\b.*?</main>",
+  "open_url": "https://www.wittlinger-immobilien.de/immobilien/"
+ },
+ {
+  "name": "Bruhn Wohnungen (Seitenänderung)",
+  "url": "https://bruhn-unternehmensgruppe.de/wohnungen/",
+  "mode": "watch",
+  "link_regex": "(?is)<main\\b.*?</main>",
+  "open_url": "https://bruhn-unternehmensgruppe.de/wohnungen/"
+ },
+ {
+  "name": "Gustafsen Vermietung (Seitenänderung)",
+  "url": "https://www.gustafsen.de/immobilien/wohnen/vermietungsobjekte/",
+  "mode": "watch",
+  "link_regex": "(?is)</header>.*?(?=<footer)",
+  "open_url": "https://www.gustafsen.de/immobilien/wohnen/vermietungsobjekte/"
  }
 ]
