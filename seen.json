@@ -42,6 +42,7 @@
   "https://wentzel-dr.de/immobilie/gepflegte-wohnung-mit-terrasse-in-hannover-doehren-zur-miete-wentzel-dr/",
   "https://wentzel-dr.de/immobilie/gepflegtes-einfamilienhaus-zum-kauf-in-gesuchter-wohnlage-von-buxtehude-wentzel-dr/",
   "https://wentzel-dr.de/immobilie/geraeumige-3-zimmerwohnung-zur-miete-in-fuhlsbuettel-wentzel-dr/",
+  "https://wentzel-dr.de/immobilie/grosses-anwesen-ueber-40-000-qm-mit-wohnhaus-nebengebaeude-wiese-acker-und-waldflaeche/",
   "https://wentzel-dr.de/immobilie/grosszuegige-3-zimmer-erdgeschosswohnung-mit-3-meter-hohen-decken-in-hamburg-tonndorf-wentzel-dr/",
   "https://wentzel-dr.de/immobilie/grosszuegige-3-zimmerwohnung-zur-miete-in-winterhude-wentzel-dr/",
   "https://wentzel-dr.de/immobilie/grosszuegige-doppelhaushaelfte-mit-ca-849-m%c2%b2-grundstueckblick-ins-gruene-und-doppelgarage-wentzel-dr/",
@@ -72,6 +73,7 @@
   "https://wentzel-dr.de/immobilie/moderne-etagenwohnung-zur-miete-in-hamburg-othmarschen-wentzel-dr/",
   "https://wentzel-dr.de/immobilie/moderne-etagenwohnung-zur-miete-mit-balkon-in-bonn-endenich-wentzel-dr-3/",
   "https://wentzel-dr.de/immobilie/moderne-etagenwohnung-zur-miete-mit-balkon-in-hamburg-meiendorf-wentzel-dr/",
+  "https://wentzel-dr.de/immobilie/moderne-etagenwohnung-zur-miete-mit-balkon-in-leipzig-zentrum-sued-wentzel-dr/",
   "https://wentzel-dr.de/immobilie/moderne-etagenwohnung-zur-miete-mit-balkon-in-stade-wentzel-dr-2/",
   "https://wentzel-dr.de/immobilie/moderne-etagenwohnung-zur-miete-mit-balkon-in-stade-wentzel-dr-3/",
   "https://wentzel-dr.de/immobilie/moderne-etagenwohnung-zur-miete-mit-balkon-in-stade-wentzel-dr-4/",
@@ -1329,7 +1331,9 @@
   "2 zimmer dg wohnung im hamburger westen|Bahrenfeld|46",
   "wohnen in winterhude 30 26 242 wichern baugesellschaft mbh|Winterhude|74,7",
   "nachmieter fur 2 zimmer wohnung mit balkon gesucht 2zkb|Niendorf|56",
-  "wohnung zur miete hamburg 1 110 3 zimmer 73 m geschoss 1 5 frei ab sofort|Barmbek-Süd|73"
+  "wohnung zur miete hamburg 1 110 3 zimmer 73 m geschoss 1 5 frei ab sofort|Barmbek-Süd|73",
+  "grosses anwesen uber 40 000 qm mit wohnhaus nebengebaude wiese acker und waldfla||90",
+  "moderne etagenwohnung zur miete mit balkon in leipzig zentrum sud||60,8"
  ],
  "Immowelt Winterhude": [
   "https://www.immowelt.de/expose/029692a1-1c0f-4c5c-b1fb-5b31498f9e64",
@@ -1591,6 +1595,7 @@
   "https://www.immowelt.de/expose/0ccba910-4053-4504-8661-760ef2a1e2c4",
   "https://www.immowelt.de/expose/0d2610be-7a45-4efb-bbae-38695d0321c5",
   "https://www.immowelt.de/expose/0f46d397-c312-429b-b813-034efc71566a",
+  "https://www.immowelt.de/expose/10329eac-429c-41ca-9afb-f0c564ca44a9",
   "https://www.immowelt.de/expose/12ccfa32-c41c-4db2-9bc2-8e2df17adbf8",
   "https://www.immowelt.de/expose/16219f1e-b814-4e6f-b180-a0e7a1ecb267",
   "https://www.immowelt.de/expose/16db95fe-a118-4376-8194-76e6fde25842",
@@ -1603,6 +1608,7 @@
   "https://www.immowelt.de/expose/2e0dc2a5-c1ab-45ee-94bb-36b7ef6602ab",
   "https://www.immowelt.de/expose/35626c20-8e19-4b2a-8e4b-60fc37404d11",
   "https://www.immowelt.de/expose/3ddbc224-9d97-4c5a-b826-ab4047937a07",
+  "https://www.immowelt.de/expose/3dfb0cd9-c3ea-4e59-98e3-0bb09c810034",
   "https://www.immowelt.de/expose/405bd0ed-708c-4c76-ba00-21b7768fdc3a",
   "https://www.immowelt.de/expose/41ec34be-e8b0-4ce5-8ca5-98bc0b164e14",
   "https://www.immowelt.de/expose/460c8ca0-a11b-409e-8d7d-5547c201b66b",
