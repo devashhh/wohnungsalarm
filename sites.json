@@ -3,7 +3,12 @@
   "name": "Kleinanzeigen Hamburg (ohne Tausch)",
   "url": "https://www.kleinanzeigen.de/s-wohnung-mieten/hamburg/preis::1500/c203l9409",
   "link_regex": "/s-anzeige/[a-z0-9\\-]+/[0-9]+-203-[0-9]+",
-  "max_new": 40
+  "max_new": 40,
+  "skip_words": [
+   "tauschwohnung",
+   "umtausch",
+   "wohnungstausch"
+  ]
  },
  {
   "name": "WG-Gesucht (unbefristet)",
@@ -203,5 +208,43 @@
   "mode": "watch",
   "link_regex": "(?is)</header>.*?(?=<footer)",
   "open_url": "https://www.gustafsen.de/immobilien/wohnen/vermietungsobjekte/"
+ },
+ {
+  "name": "Berlinhaus Hamburg",
+  "url": "https://www.berlinhaus.com/immobilien/?type=wohnung&city=Hamburg",
+  "link_regex": "/immobilien/[a-z0-9-]+-[0-9a-f]{8}/"
+ },
+ {
+  "name": "ZBVV Immobilienverwaltung",
+  "url": "https://www.zbvv.de/vermietungsangebote/?inx-search-marketing-type=zu-vermieten",
+  "link_regex": "https://www\\.zbvv\\.de/immobilien/[a-z0-9-]+/",
+  "require_words": [
+   "\\b2[0-2]\\d{3}\\s+Hamburg"
+  ]
+ },
+ {
+  "name": "meravis Hamburg",
+  "url": "https://www.meravis.de/mieten/wohnungssuche",
+  "link_regex": "/mieten/wohnungssuche\\?tx_uoimmo_uoimmo%5Baction%5D=show&amp;tx_uoimmo_uoimmo%5BapartmentRent%5D=\\d+[^\"]*",
+  "require_near": "\\b2[0-2]\\d{3}\\s+Hamburg"
+ },
+ {
+  "name": "AKS Real Estate (Seitenänderung)",
+  "url": "https://www.aks-real-estate.de/properties",
+  "mode": "watch",
+  "link_regex": "(?is)<main\\b.*?</main>"
+ },
+ {
+  "name": "Vonovia Hamburg",
+  "url": "https://www.vonovia.de/api/real-estate/list?city=Hamburg&rentType=miete&immoType=wohnung",
+  "mode": "vonovia",
+  "interval": 900
+ },
+ {
+  "name": "Engel & Völkers Hamburg Miete",
+  "url": "https://www.engelvoelkers.com/de/de/immobilien/res/mieten/wohnung/hamburg",
+  "link_regex": "/de/de/exposes/[0-9a-f-]{36}",
+  "interval": 900,
+  "max_new": 12
  }
 ]
