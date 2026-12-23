@@ -239,7 +239,26 @@ def get_items(site, page):
             e = page.rfind("<a", 0, nxt) if nxt < len(page) else s + 40000
             tm = re.match(r'(?is)<a[^>]*title="([^"]+)"', page[s:m.end() + 3000])
             ctx = (html.unescape(tm.group(1)) + "\n" if tm else "") + to_text(page[s:min(max(e, s + 200), s + 40000)])[:3000]
+        rn = site.get("require_near")   # e.g. city/PLZ pattern that must appear in this listing's card
+        if rn:
+            prev = max([x.end() for x in ms[:i] if (x.group(1) if x.groups() else x.group(0)).strip() != raw] or [0])
+            if not re.search(rn, to_text(page[prev:min(nxt, m.end() + 8000)]), re.I): continue
         items.append((iid, ctx))
+    return items
+
+def vonovia_items(site):
+    """Vonovia: JSON API with a short-lived search token (X-VON-Search-Token)."""
+    base = "https://www.vonovia.de"
+    tok = json.loads(fetch(base + "/api/real-estate/search-token")).get("token", "")
+    req = urllib.request.Request(site["url"], headers={"User-Agent": UA, "X-VON-Search-Token": tok})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        data = json.loads(r.read().decode("utf-8", "replace"))
+    items = []
+    for x in data.get("results", []):
+        url = base + "/zuhause-finden/immobilien/" + (x.get("slug") or x.get("wrk_id", ""))
+        ctx = (f"{x.get('titel','')}\n{x.get('strasse','')}, {x.get('plz','')} {x.get('ort','')}\n"
+               f"{x.get('anzahl_zimmer','')} Zimmer\nWohnfläche {x.get('groesse','')} m²\nKaltmiete {x.get('preis','')} €").replace(".", ",")
+        items.append((url, ctx))
     return items
 
 import threading
@@ -263,14 +282,22 @@ def check_site(site, seen, only=None):
     host = urllib.parse.urlparse(site["url"]).netloc
     if BLOCK_UNTIL.get(host, 0) > time.time(): return changed
     if "immowelt" in site["url"]: time.sleep(1.5)   # be gentle with Immowelt
-    try:
-        page = fetch(site["url"])
-    except Exception as e:
-        print(f"[{name}] fetch failed: {e}", file=sys.stderr); return changed
+    if site.get("mode") == "vonovia":
+        try:
+            items = vonovia_items(site)
+        except Exception as e:
+            print(f"[{name}] fetch failed: {e}", file=sys.stderr); return changed
+        page = ""
+    else:
+        try:
+            page = fetch(site["url"])
+        except Exception as e:
+            print(f"[{name}] fetch failed: {e}", file=sys.stderr); return changed
     if "captcha-delivery" in page or "geo.captcha" in page:
         BLOCK_UNTIL[host] = time.time() + 900
         print(f"[{name}] bot protection – pausing {host} for 15 min", file=sys.stderr); return changed
-    items = get_items(site, page)
+    if site.get("mode") != "vonovia":
+        items = get_items(site, page)
     if not items:
         print(f"[{name}] no listings found – check link_regex", file=sys.stderr); return changed
     known = set(seen.get(name, []))
@@ -294,6 +321,9 @@ def check_site(site, seen, only=None):
             sw = [w for w in site.get("skip_words", []) if re.search(w, d["text"], re.I)]
             if sw:
                 print(f"  skip (site word {sw[0]}): {d['title'][:70]}"); continue
+            rw = site.get("require_words", [])
+            if rw and not any(re.search(w, d["text"], re.I) for w in rw):
+                print(f"  skip (nicht Hamburg/require_words): {d['title'][:70]} | {iid}"); continue
             verdict, why = classify(d)
             why = why or check_filters(d)
             if verdict == "skip" or why:
