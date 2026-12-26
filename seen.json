@@ -956,6 +956,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung-in-barmbek-fuer-1-person-bis-31-08-2027/3580000188-203-9449",
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung-in-bergedorf-zu-vermieten/3606868073-203-26492",
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung-in-hamburg-altona/3603689483-203-24588",
+  "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung-in-hamburg-harburg/3607476095-203-9445",
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung-in-hamburg-winterhude/3594789587-203-26488",
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung-in-harburg-einbaukueche/3602314735-203-9445",
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung-in-reinbek-schleswig-holstein/3603610757-203-26509",
@@ -1009,6 +1010,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/apartment-in-ruhiger-wohnstrasse-in-hamburg-wandsbek/3596367986-203-26507",
   "https://www.kleinanzeigen.de/s-anzeige/apartment-penthouse-hamburg-othmarschen/3606687181-203-9505",
   "https://www.kleinanzeigen.de/s-anzeige/auf-gute-nachbarschaft-2-5-zimmer-wohnung/3569067093-203-9439",
+  "https://www.kleinanzeigen.de/s-anzeige/aussenalster-stilvoll-moebliertes-apartment/3607589178-203-9483",
   "https://www.kleinanzeigen.de/s-anzeige/barmbek-sued-3-zimmer-altbau-ideal-als-wohnbuero-praxis-atelier-oder-wg/3495437172-203-9485",
   "https://www.kleinanzeigen.de/s-anzeige/befristet-moeblierte-1-zimmer-wohnung-in-alsternaehe/3600596907-203-16412",
   "https://www.kleinanzeigen.de/s-anzeige/befristet-moeblierte-2-zimmer-wohnung-direkt-an-u-und-s-bahn/3590878515-203-26508",
@@ -1125,6 +1127,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmer-wohnung-in-lokstedt-ruhige-wohnstrasse/3606965292-203-9436",
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmer-wohnung-in-wandsbek/3589608973-203-26509",
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmer-wohnung-mit-balkon-befristet-fuer-ca-6-monate/3583130940-203-27970",
+  "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmer-wohnung-mit-grosser-terrasse-nahe-der-aussenalst/3607473634-203-16412",
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmer-wohnung-mit-grosser-terrasse-und-einbaukueche/3590169144-203-18568",
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmerwohnung-zur-zwischenmiete-ab-dem-01-01-2027/3604946916-203-9435",
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-3-zimmer-wohnung-in-hamburg-helle-altbauwohnung/3607239894-203-9486",
@@ -1336,6 +1339,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/voll-moebliert-und-in-bester-lage-stilvoll-eingerichtetes-1-zimmer-apartment-im-elevon-/3582801900-203-9416",
   "https://www.kleinanzeigen.de/s-anzeige/voll-moeblierte-1-zi-wohnung-balkon-all-inclusive-untermiete/3575163091-203-9452",
   "https://www.kleinanzeigen.de/s-anzeige/voll-moeblierte-1-zimmer-wohnung-all-inclusive-plug-play/3601298201-203-16415",
+  "https://www.kleinanzeigen.de/s-anzeige/voll-moeblierte-2-zimmer-wohnung-am-gaensemarkt-in-hamburg/3607467367-203-9419",
   "https://www.kleinanzeigen.de/s-anzeige/voll-moeblierte-2-zimmer-wohnung-in-wandsbek-balkon-aufzu-tg-pl-/3601089641-203-26509",
   "https://www.kleinanzeigen.de/s-anzeige/wg-2-zimmer-doppelzimmer-in-4-zimmer-altbauwohnung-auf-st-pauli/3603301581-203-9495",
   "https://www.kleinanzeigen.de/s-anzeige/wg-zimmer-1-3-ca-12-quadratmeter/3597784617-203-9441",
@@ -1630,7 +1634,10 @@
   "2 erw neug baby suchen wohnung|Altstadt|74",
   "zimmer in 3 zimmer wohnung anzubieten flexible nutzung|Barmbek|71",
   "2 zimmer wohnung zur miete mit separatem schlafzimmer|Neustadt|65",
-  "moblierte 2 zimmer wohnung in hamburg ottensen|Altona-Altstadt|45"
+  "moblierte 2 zimmer wohnung in hamburg ottensen|Altona-Altstadt|45",
+  "moblierte 2 zimmer wohnung mit grosser terrasse nahe der aussenalst|Eilbek|53",
+  "voll moblierte 2 zimmer wohnung am gansemarkt in hamburg|Neustadt|58",
+  "aussenalster stilvoll mobliertes apartment|Winterhude|70"
  ],
  "Immowelt Winterhude": [
   "https://www.immowelt.de/expose/029692a1-1c0f-4c5c-b1fb-5b31498f9e64",
