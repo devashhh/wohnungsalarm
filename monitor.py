@@ -243,6 +243,8 @@ def get_items(site, page):
         if rn:
             prev = max([x.end() for x in ms[:i] if (x.group(1) if x.groups() else x.group(0)).strip() != raw] or [0])
             if not re.search(rn, to_text(page[prev:min(nxt, m.end() + 8000)]), re.I): continue
+        if site.get("link_template"):
+            iid = site["link_template"].format(raw)
         items.append((iid, ctx))
     return items
 

@@ -1,250 +1,285 @@
 [
- {
-  "name": "Kleinanzeigen Hamburg (ohne Tausch)",
-  "url": "https://www.kleinanzeigen.de/s-wohnung-mieten/hamburg/preis::1500/c203l9409",
-  "link_regex": "/s-anzeige/[a-z0-9\\-]+/[0-9]+-203-[0-9]+",
-  "max_new": 40,
-  "skip_words": [
-   "tauschwohnung",
-   "umtausch",
-   "wohnungstausch"
-  ]
- },
- {
-  "name": "WG-Gesucht (unbefristet)",
-  "url": "https://www.wg-gesucht.de/wohnungen-in-Hamburg.55.2.1.0.html?offer_filter=1&city_id=55&sort_order=0&noDeact=1&categories%5B%5D=2&rent_types%5B%5D=2&rMax=1500",
-  "link_regex": "/wohnungen-in-Hamburg-[A-Za-z\\-]+\\.[0-9]+\\.html"
- },
- {
-  "name": "Immowelt Hamburg",
-  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg/hamburg-20095/ad08de1113",
-  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
-  "mode": "list"
- },
- {
-  "name": "Immowelt Winterhude",
-  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/winterhude-22297/nbh2de91294272",
-  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
-  "mode": "list"
- },
- {
-  "name": "Immowelt Eppendorf",
-  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/eppendorf-20251/nbh2de91297443",
-  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
-  "mode": "list"
- },
- {
-  "name": "Immowelt Eimsbüttel (Bezirk)",
-  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/eimsbuttel-22457/ad09de71",
-  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
-  "mode": "list"
- },
- {
-  "name": "Immowelt Hoheluft-Ost",
-  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/hoheluft-ost-20251/nbh2de91298557",
-  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
-  "mode": "list"
- },
- {
-  "name": "Immowelt Hoheluft-West",
-  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/hoheluft-west-20253/nbh2de91298560",
-  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
-  "mode": "list"
- },
- {
-  "name": "Immowelt Uhlenhorst",
-  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/uhlenhorst-22087/nbh2de91295506",
-  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
-  "mode": "list"
- },
- {
-  "name": "Immowelt Lokstedt",
-  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/lokstedt-22529/nbh2de91297466",
-  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
-  "mode": "list"
- },
- {
-  "name": "Immowelt Harvestehude",
-  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/harvestehude-20149/nbh2de91297450",
-  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
-  "mode": "list"
- },
- {
-  "name": "Immowelt Rotherbaum",
-  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/rotherbaum-20146/nbh2de91297552",
-  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
-  "mode": "list"
- },
- {
-  "name": "Immowelt Barmbek-Nord",
-  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/barmbek-nord-22307/nbh2de91297438",
-  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
-  "mode": "list"
- },
- {
-  "name": "Immowelt Barmbek-Süd",
-  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/barmbek-sud-22083/nbh2de91295272",
-  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
-  "mode": "list"
- },
- {
-  "name": "Immowelt Ottensen",
-  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/ottensen-21129/nbh2de91297546",
-  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
-  "mode": "list"
- },
- {
-  "name": "Immowelt Stellingen",
-  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/stellingen-22527/nbh2de91294226",
-  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
-  "mode": "list"
- },
- {
-  "name": "Immowelt Alsterdorf",
-  "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/alsterdorf-22297/nbh2de91297433",
-  "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
-  "mode": "list"
- },
- {
-  "name": "ohne-makler Hamburg",
-  "url": "https://www.ohne-makler.net/immobilien/wohnung-mieten/hamburg/",
-  "link_regex": "/immobilie/[a-z0-9]{6}/"
- },
- {
-  "name": "Wentzel Dr.",
-  "url": "https://wentzel-dr.de/immobilien/",
-  "link_regex": "https://wentzel-dr\\.de/immobilie/[a-z0-9%\\-]+/",
-  "skip_words": [
-   "Hannover",
-   "\\b30\\d{3}\\b"
-  ]
- },
- {
-  "name": "Stark Immobilien",
-  "url": "https://stark-immo.com/mietangebote/",
-  "link_regex": "https://stark-immo\\.com/mietobjekte/[a-z0-9%\\-]+/"
- },
- {
-  "name": "Wohnwerte Hamburg",
-  "url": "https://www.wohnwerte-hamburg.de/mietangebote",
-  "link_regex": "/objekt/[a-z0-9\\-]+"
- },
- {
-  "name": "Bayer & Partner Exposé",
-  "url": "https://www.bayer-immobilien.de/wohnenimmobilien-zur-miete/",
-  "link_regex": "https://www\\.bayer-immobilien\\.de/expose/[0-9]+"
- },
- {
-  "name": "Friedrichsen Karte",
-  "url": "https://www.friedrichsen-immobilien.de/wohnen-mieten/",
-  "link_regex": "image/objekt/detail/([0-9]+)-",
-  "mode": "page",
-  "skip_words": [
-   "Vermietet"
-  ],
-  "open_url": "https://www.friedrichsen-immobilien.de/wohnen-mieten/"
- },
- {
-  "name": "Maike Schlöbohm",
-  "url": "https://www.maike-schloebohm.de/category/angebote/",
-  "link_regex": "https://www\\.maike-schloebohm\\.de/(?!category|wp-|page|xmlrpc)[a-z0-9%\\-]{30,}/"
- },
- {
-  "name": "Baumgarte + Fiebig Liste",
-  "url": "https://www.immobilien-baumgarte.de/objekte-vermietung-1/wohnen/",
-  "link_regex": "id=\"cc-m-header-[0-9]+\">([^<]+)",
-  "mode": "page",
-  "open_url": "https://www.immobilien-baumgarte.de/objekte-vermietung-1/wohnen/"
- },
- {
-  "name": "Schmidt & Bethge",
-  "url": "https://www.sub-i.de/immobilienmakler/immobilienangebot/",
-  "link_regex": "/immobilienmakler/immobilienangebot/[a-z0-9-]{15,}/",
-  "skip_words": [
-   "Kaufpreis"
-  ]
- },
- {
-  "name": "Wichern Baugesellschaft",
-  "url": "https://wichernbau.de/vermietung/",
-  "link_regex": "https://wichernbau\\.de/property/[a-z0-9-]+/"
- },
- {
-  "name": "Rebien Wohnungsbau (Seitenänderung)",
-  "url": "https://www.wobau-rebien.de/aktuelle-angebote.html",
-  "mode": "watch",
-  "link_regex": "(?is)<main\\b.*?</main>",
-  "open_url": "https://www.wobau-rebien.de/aktuelle-angebote.html"
- },
- {
-  "name": "Gladigau Immobilien",
-  "url": "https://gladigau-immobilien.de/immobilien/?vermarktungsart%5B%5D=miete&objektart%5B%5D=wohnung",
-  "link_regex": "https://gladigau-immobilien\\.de/immobilie/[0-9]+-[a-z0-9-]+/"
- },
- {
-  "name": "Gerd Hammers (Seitenänderung)",
-  "url": "https://gerdhammers.de/aktuelle-angebote/",
-  "mode": "watch",
-  "link_regex": "(?is)<div class=\"entry-content.*?(?=<footer)",
-  "open_url": "https://gerdhammers.de/aktuelle-angebote/"
- },
- {
-  "name": "Wittlinger Immobilien (Seitenänderung)",
-  "url": "https://www.wittlinger-immobilien.de/immobilien/",
-  "mode": "watch",
-  "link_regex": "(?is)<main\\b.*?</main>",
-  "open_url": "https://www.wittlinger-immobilien.de/immobilien/"
- },
- {
-  "name": "Bruhn Wohnungen (Seitenänderung)",
-  "url": "https://bruhn-unternehmensgruppe.de/wohnungen/",
-  "mode": "watch",
-  "link_regex": "(?is)<main\\b.*?</main>",
-  "open_url": "https://bruhn-unternehmensgruppe.de/wohnungen/"
- },
- {
-  "name": "Gustafsen Vermietung (Seitenänderung)",
-  "url": "https://www.gustafsen.de/immobilien/wohnen/vermietungsobjekte/",
-  "mode": "watch",
-  "link_regex": "(?is)</header>.*?(?=<footer)",
-  "open_url": "https://www.gustafsen.de/immobilien/wohnen/vermietungsobjekte/"
- },
- {
-  "name": "Berlinhaus Hamburg",
-  "url": "https://www.berlinhaus.com/immobilien/?type=wohnung&city=Hamburg",
-  "link_regex": "/immobilien/[a-z0-9-]+-[0-9a-f]{8}/"
- },
- {
-  "name": "ZBVV Immobilienverwaltung",
-  "url": "https://www.zbvv.de/vermietungsangebote/?inx-search-marketing-type=zu-vermieten",
-  "link_regex": "https://www\\.zbvv\\.de/immobilien/[a-z0-9-]+/",
-  "require_words": [
-   "\\b2[0-2]\\d{3}\\s+Hamburg"
-  ]
- },
- {
-  "name": "meravis Hamburg",
-  "url": "https://www.meravis.de/mieten/wohnungssuche",
-  "link_regex": "/mieten/wohnungssuche\\?tx_uoimmo_uoimmo%5Baction%5D=show&amp;tx_uoimmo_uoimmo%5BapartmentRent%5D=\\d+[^\"]*",
-  "require_near": "\\b2[0-2]\\d{3}\\s+Hamburg"
- },
- {
-  "name": "AKS Real Estate (Seitenänderung)",
-  "url": "https://www.aks-real-estate.de/properties",
-  "mode": "watch",
-  "link_regex": "(?is)<main\\b.*?</main>"
- },
- {
-  "name": "Vonovia Hamburg",
-  "url": "https://www.vonovia.de/api/real-estate/list?city=Hamburg&rentType=miete&immoType=wohnung",
-  "mode": "vonovia",
-  "interval": 900
- },
- {
-  "name": "Engel & Völkers Hamburg Miete",
-  "url": "https://www.engelvoelkers.com/de/de/immobilien/res/mieten/wohnung/hamburg",
-  "link_regex": "/de/de/exposes/[0-9a-f-]{36}",
-  "interval": 900,
-  "max_new": 12
- }
+  {
+    "name": "Kleinanzeigen Hamburg (ohne Tausch)",
+    "url": "https://www.kleinanzeigen.de/s-wohnung-mieten/hamburg/preis::1500/c203l9409",
+    "link_regex": "/s-anzeige/[a-z0-9\\-]+/[0-9]+-203-[0-9]+",
+    "max_new": 40,
+    "skip_words": [
+      "tauschwohnung",
+      "umtausch",
+      "wohnungstausch"
+    ]
+  },
+  {
+    "name": "WG-Gesucht (unbefristet)",
+    "url": "https://www.wg-gesucht.de/wohnungen-in-Hamburg.55.2.1.0.html?offer_filter=1&city_id=55&sort_order=0&noDeact=1&categories%5B%5D=2&rent_types%5B%5D=2&rMax=1500",
+    "link_regex": "/wohnungen-in-Hamburg-[A-Za-z\\-]+\\.[0-9]+\\.html"
+  },
+  {
+    "name": "Immowelt Hamburg",
+    "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg/hamburg-20095/ad08de1113",
+    "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+    "mode": "list"
+  },
+  {
+    "name": "Immowelt Winterhude",
+    "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/winterhude-22297/nbh2de91294272",
+    "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+    "mode": "list"
+  },
+  {
+    "name": "Immowelt Eppendorf",
+    "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/eppendorf-20251/nbh2de91297443",
+    "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+    "mode": "list"
+  },
+  {
+    "name": "Immowelt Eimsbüttel (Bezirk)",
+    "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/eimsbuttel-22457/ad09de71",
+    "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+    "mode": "list"
+  },
+  {
+    "name": "Immowelt Hoheluft-Ost",
+    "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/hoheluft-ost-20251/nbh2de91298557",
+    "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+    "mode": "list"
+  },
+  {
+    "name": "Immowelt Hoheluft-West",
+    "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/hoheluft-west-20253/nbh2de91298560",
+    "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+    "mode": "list"
+  },
+  {
+    "name": "Immowelt Uhlenhorst",
+    "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/uhlenhorst-22087/nbh2de91295506",
+    "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+    "mode": "list"
+  },
+  {
+    "name": "Immowelt Lokstedt",
+    "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/lokstedt-22529/nbh2de91297466",
+    "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+    "mode": "list"
+  },
+  {
+    "name": "Immowelt Harvestehude",
+    "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/harvestehude-20149/nbh2de91297450",
+    "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+    "mode": "list"
+  },
+  {
+    "name": "Immowelt Rotherbaum",
+    "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/rotherbaum-20146/nbh2de91297552",
+    "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+    "mode": "list"
+  },
+  {
+    "name": "Immowelt Barmbek-Nord",
+    "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/barmbek-nord-22307/nbh2de91297438",
+    "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+    "mode": "list"
+  },
+  {
+    "name": "Immowelt Barmbek-Süd",
+    "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/barmbek-sud-22083/nbh2de91295272",
+    "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+    "mode": "list"
+  },
+  {
+    "name": "Immowelt Ottensen",
+    "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/ottensen-21129/nbh2de91297546",
+    "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+    "mode": "list"
+  },
+  {
+    "name": "Immowelt Stellingen",
+    "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/stellingen-22527/nbh2de91294226",
+    "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+    "mode": "list"
+  },
+  {
+    "name": "Immowelt Alsterdorf",
+    "url": "https://www.immowelt.de/suche/mieten/wohnung/hamburg-20095/alsterdorf-22297/nbh2de91297433",
+    "link_regex": "https://www\\.immowelt\\.de/expose/[a-z0-9\\-]+",
+    "mode": "list"
+  },
+  {
+    "name": "ohne-makler Hamburg",
+    "url": "https://www.ohne-makler.net/immobilien/wohnung-mieten/hamburg/",
+    "link_regex": "/immobilie/[a-z0-9]{6}/"
+  },
+  {
+    "name": "Wentzel Dr.",
+    "url": "https://wentzel-dr.de/immobilien/",
+    "link_regex": "https://wentzel-dr\\.de/immobilie/[a-z0-9%\\-]+/",
+    "skip_words": [
+      "Hannover",
+      "\\b30\\d{3}\\b"
+    ]
+  },
+  {
+    "name": "Stark Immobilien",
+    "url": "https://stark-immo.com/mietangebote/",
+    "link_regex": "https://stark-immo\\.com/mietobjekte/[a-z0-9%\\-]+/"
+  },
+  {
+    "name": "Wohnwerte Hamburg",
+    "url": "https://www.wohnwerte-hamburg.de/mietangebote",
+    "link_regex": "/objekt/[a-z0-9\\-]+"
+  },
+  {
+    "name": "Bayer & Partner Exposé",
+    "url": "https://www.bayer-immobilien.de/wohnenimmobilien-zur-miete/",
+    "link_regex": "https://www\\.bayer-immobilien\\.de/expose/[0-9]+"
+  },
+  {
+    "name": "Friedrichsen Karte",
+    "url": "https://www.friedrichsen-immobilien.de/wohnen-mieten/",
+    "link_regex": "image/objekt/detail/([0-9]+)-",
+    "mode": "page",
+    "skip_words": [
+      "Vermietet"
+    ],
+    "open_url": "https://www.friedrichsen-immobilien.de/wohnen-mieten/"
+  },
+  {
+    "name": "Maike Schlöbohm",
+    "url": "https://www.maike-schloebohm.de/category/angebote/",
+    "link_regex": "https://www\\.maike-schloebohm\\.de/(?!category|wp-|page|xmlrpc)[a-z0-9%\\-]{30,}/"
+  },
+  {
+    "name": "Baumgarte + Fiebig Liste",
+    "url": "https://www.immobilien-baumgarte.de/objekte-vermietung-1/wohnen/",
+    "link_regex": "id=\"cc-m-header-[0-9]+\">([^<]+)",
+    "mode": "page",
+    "open_url": "https://www.immobilien-baumgarte.de/objekte-vermietung-1/wohnen/"
+  },
+  {
+    "name": "Schmidt & Bethge",
+    "url": "https://www.sub-i.de/immobilienmakler/immobilienangebot/",
+    "link_regex": "/immobilienmakler/immobilienangebot/[a-z0-9-]{15,}/",
+    "skip_words": [
+      "Kaufpreis"
+    ]
+  },
+  {
+    "name": "Wichern Baugesellschaft",
+    "url": "https://wichernbau.de/vermietung/",
+    "link_regex": "https://wichernbau\\.de/property/[a-z0-9-]+/"
+  },
+  {
+    "name": "Rebien Wohnungsbau (Seitenänderung)",
+    "url": "https://www.wobau-rebien.de/aktuelle-angebote.html",
+    "mode": "watch",
+    "link_regex": "(?is)<main\\b.*?</main>",
+    "open_url": "https://www.wobau-rebien.de/aktuelle-angebote.html"
+  },
+  {
+    "name": "Gladigau Immobilien",
+    "url": "https://gladigau-immobilien.de/immobilien/?vermarktungsart%5B%5D=miete&objektart%5B%5D=wohnung",
+    "link_regex": "https://gladigau-immobilien\\.de/immobilie/[0-9]+-[a-z0-9-]+/"
+  },
+  {
+    "name": "Gerd Hammers (Seitenänderung)",
+    "url": "https://gerdhammers.de/aktuelle-angebote/",
+    "mode": "watch",
+    "link_regex": "(?is)<div class=\"entry-content.*?(?=<footer)",
+    "open_url": "https://gerdhammers.de/aktuelle-angebote/"
+  },
+  {
+    "name": "Wittlinger Immobilien (Seitenänderung)",
+    "url": "https://www.wittlinger-immobilien.de/immobilien/",
+    "mode": "watch",
+    "link_regex": "(?is)<main\\b.*?</main>",
+    "open_url": "https://www.wittlinger-immobilien.de/immobilien/"
+  },
+  {
+    "name": "Bruhn Wohnungen (Seitenänderung)",
+    "url": "https://bruhn-unternehmensgruppe.de/wohnungen/",
+    "mode": "watch",
+    "link_regex": "(?is)<main\\b.*?</main>",
+    "open_url": "https://bruhn-unternehmensgruppe.de/wohnungen/"
+  },
+  {
+    "name": "Gustafsen Vermietung (Seitenänderung)",
+    "url": "https://www.gustafsen.de/immobilien/wohnen/vermietungsobjekte/",
+    "mode": "watch",
+    "link_regex": "(?is)</header>.*?(?=<footer)",
+    "open_url": "https://www.gustafsen.de/immobilien/wohnen/vermietungsobjekte/"
+  },
+  {
+    "name": "Berlinhaus Hamburg",
+    "url": "https://www.berlinhaus.com/immobilien/?type=wohnung&city=Hamburg",
+    "link_regex": "/immobilien/[a-z0-9-]+-[0-9a-f]{8}/"
+  },
+  {
+    "name": "ZBVV Immobilienverwaltung",
+    "url": "https://www.zbvv.de/vermietungsangebote/?inx-search-marketing-type=zu-vermieten",
+    "link_regex": "https://www\\.zbvv\\.de/immobilien/[a-z0-9-]+/",
+    "require_words": [
+      "\\b2[0-2]\\d{3}\\s+Hamburg"
+    ]
+  },
+  {
+    "name": "meravis Hamburg",
+    "url": "https://www.meravis.de/mieten/wohnungssuche",
+    "link_regex": "/mieten/wohnungssuche\\?tx_uoimmo_uoimmo%5Baction%5D=show&amp;tx_uoimmo_uoimmo%5BapartmentRent%5D=\\d+[^\"]*",
+    "require_near": "\\b2[0-2]\\d{3}\\s+Hamburg"
+  },
+  {
+    "name": "AKS Real Estate (Seitenänderung)",
+    "url": "https://www.aks-real-estate.de/properties",
+    "mode": "watch",
+    "link_regex": "(?is)<main\\b.*?</main>"
+  },
+  {
+    "name": "Vonovia Hamburg",
+    "url": "https://www.vonovia.de/api/real-estate/list?city=Hamburg&rentType=miete&immoType=wohnung",
+    "mode": "vonovia",
+    "interval": 900
+  },
+  {
+    "name": "Engel & Völkers Hamburg Miete",
+    "url": "https://www.engelvoelkers.com/de/de/immobilien/res/mieten/wohnung/hamburg",
+    "link_regex": "/de/de/exposes/[0-9a-f-]{36}",
+    "interval": 900,
+    "max_new": 12
+  },
+  {
+    "name": "immobilie1 Hamburg",
+    "url": "https://www.immobilie1.de/immobilien/hamburg/hamburg/wohnung/mieten",
+    "link_regex": "immobilie1\\.de\\\\?/(2[0-2]\\d{3}-hamburg-[a-z0-9-]+-\\d{6,})",
+    "link_template": "https://www.immobilie1.de/{}",
+    "max_new": 15
+  },
+  {
+    "name": "Rathjens & Mandellas (Winterhude)",
+    "url": "https://www.rathjens-immobilien.de/miete.xhtml?f[29031-35]=miete",
+    "link_regex": "immobilien\\.xhtml\\?id\\[obj0\\]=\\d+"
+  },
+  {
+    "name": "Meissler & Co (Alster/Elbe)",
+    "url": "https://meissler-co.de/immobilien/",
+    "link_regex": "https://meissler-co\\.de/immobilien/wohnung[a-z0-9-]*-mieten-[a-z0-9-]+/"
+  },
+  {
+    "name": "Karla Fricke Immobilien",
+    "url": "https://www.karla-fricke.de/mietimmobilien/alle-objekte",
+    "link_regex": "https://www\\.karla-fricke\\.de/mietangebote/[a-z0-9-]+-\\d+-\\d+",
+    "skip_words": [
+      "Haupthaus",
+      "Villa",
+      "Einfamilienhaus",
+      "Doppelhaus"
+    ]
+  },
+  {
+    "name": "A. W. Baumgarte Immobilien (Seitenänderung)",
+    "url": "https://www.immobilien-baumgarte.de/objekte-vermietung-1/wohnen/",
+    "mode": "watch",
+    "link_regex": "(?is)<div id=\"content_area\".*?(?=<div id=\"tp-footer|<footer|$)",
+    "open_url": "https://www.immobilien-baumgarte.de/objekte-vermietung-1/wohnen/"
+  }
 ]
