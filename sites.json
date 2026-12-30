@@ -117,6 +117,9 @@
     "skip_words": [
       "Hannover",
       "\\b30\\d{3}\\b"
+    ],
+    "require_words": [
+      "\\b2[0-2]\\d{3}\\s+Hamburg"
     ]
   },
   {
@@ -281,5 +284,18 @@
     "mode": "watch",
     "link_regex": "(?is)<div id=\"content_area\".*?(?=<div id=\"tp-footer|<footer|$)",
     "open_url": "https://www.immobilien-baumgarte.de/objekte-vermietung-1/wohnen/"
+  },
+  {
+    "name": "Groth & Schneider",
+    "url": "https://www.grothschneider.de/aktuelle-angebote/",
+    "link_regex": "https://www\\.grothschneider\\.de/objekt/\\?id=[0-9A-Za-z]+",
+    "skip_words": [
+      "zum Kauf",
+      "Kaufpreis"
+    ],
+    "require_words": [
+      "Wohnung zur Miete"
+    ],
+    "max_new": 25
   }
 ]
