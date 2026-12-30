@@ -75,6 +75,7 @@
   "https://wentzel-dr.de/immobilie/helle-neubauwohnung-mit-blick-ins-gruene-wentzel-dr/",
   "https://wentzel-dr.de/immobilie/luxurioeses-wohngefuehl-in-perfektion-exklusive-3-zimmer-wohnung-zur-miete-in-stade-wentzel-dr/",
   "https://wentzel-dr.de/immobilie/moderne-2-zimmer-wohnung-mit-terrasse-zur-miete-in-duesseldorf-bilk-wentzel-dr/",
+  "https://wentzel-dr.de/immobilie/moderne-2-zimmer-wohnung-zur-miete-mit-terrasse-in-leipzig-wentzel-dr/",
   "https://wentzel-dr.de/immobilie/moderne-2-zimmerwohnung-mit-dachterrasse-zur-miete-n-dortmund-kaiserviertel-wentzel-dr/",
   "https://wentzel-dr.de/immobilie/moderne-3-zimmer-mietwohnung-in-bochum-wbs-erforderlich-wentzel-dr/",
   "https://wentzel-dr.de/immobilie/moderne-3-zimmer-wohnung-zur-miete-in-hamburg-meiendorf-wentzel-dr/",
@@ -1263,6 +1264,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmer-wohnung-mit-grosser-terrasse-nahe-der-aussenalst/3607473634-203-16412",
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmer-wohnung-mit-grosser-terrasse-nahe-der-aussenalst/3607905739-203-16412",
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmer-wohnung-mit-grosser-terrasse-und-einbaukueche/3590169144-203-18568",
+  "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmer-wohnung/3611396744-203-9484",
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmerwohnung-zur-zwischenmiete-ab-dem-01-01-2027/3604946916-203-9435",
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-3-zimmer-wohnung-in-hamburg-helle-altbauwohnung/3607239894-203-9486",
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-helle-2-zimmer-wohnung-ab-01-02-2027/3606613106-203-9453",
@@ -1310,6 +1312,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/nachmieter-gesucht-2-zi-50-m-balkon-aufzug-hamburg-mitte/3594414965-203-9423",
   "https://www.kleinanzeigen.de/s-anzeige/nachmieter-gesucht-2-zimmer-wohnung-in-hamburg-eidelstedt/3606116680-203-9437",
   "https://www.kleinanzeigen.de/s-anzeige/nachmieter-gesucht-3-zimmer-souterrain-wohnung-in-bergedorf/3589716705-203-16432",
+  "https://www.kleinanzeigen.de/s-anzeige/nachmieter-gesucht-85-m-altbauwohnung-hamburg-st-pauli/3611401480-203-9495",
   "https://www.kleinanzeigen.de/s-anzeige/nachmieter-gesucht-ab-1-1-27-1-5-zimmer-hamburg-heimfeld/3596728504-203-16405",
   "https://www.kleinanzeigen.de/s-anzeige/nachmieter-gesucht-fuer-wunderschoen-2-5-zimmer-wohnung/3609139555-203-9500",
   "https://www.kleinanzeigen.de/s-anzeige/nachmieter-gesucht-helle-2-5-zimmer-in-barmbek-sued-58-5-m-/3608818581-203-9468",
@@ -1793,6 +1796,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/tolle-grosse-altbauwohnung-1-og/3534321710-203-9445",
   "https://www.kleinanzeigen.de/s-anzeige/top-moebilierte-1-zimmer-wohnung-im-herzen-von-hamburg-harburg/3591479381-203-9445",
   "https://www.kleinanzeigen.de/s-anzeige/top-moebilierte-2-zimmer-wohnung-im-herzen-von-hamburg-harburg/3591799777-203-9445",
+  "https://www.kleinanzeigen.de/s-anzeige/top-wg-zimmer-12-m-direkt-an-der-tuhh-660-/3611402356-203-9445",
   "https://www.kleinanzeigen.de/s-anzeige/traum-auf-2-wohneben-perfekt-fuer-uns-zwei/3610933679-203-18310",
   "https://www.kleinanzeigen.de/s-anzeige/traumhaft-gelegene-vollmoeblierte-2-5-zimmer-wohnung-erstbezug/3604913361-203-9483",
   "https://www.kleinanzeigen.de/s-anzeige/umugsbonus-frisch-renovierte-3-zimmer-wohnung-mit-terrasse/3526218877-203-15765",
@@ -2286,7 +2290,9 @@
   "2 zimmer wohung zur miete 72 m |Altstadt|72",
   "schone 2 zimmerwohnung zur miete in winterhude wentzel dr |Winterhude|66,1",
   "wohnung zur miete hamburg 1 250 2 zimmer 66 1 m 1 geschoss frei ab 01 03 2027|Winterhude|66,1",
-  "25817||73,8"
+  "25817||73,8",
+  "moblierte 2 zimmer wohnung|Harvestehude|46",
+  "moderne 2 zimmer wohnung zur miete mit terrasse in leipzig||73,8"
  ],
  "Immowelt Winterhude": [
   "https://www.immowelt.de/expose/0245daff-fb9a-4985-be7d-52fb7c2fb3d7",
