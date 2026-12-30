@@ -116,10 +116,11 @@
     "link_regex": "https://wentzel-dr\\.de/immobilie/[a-z0-9%\\-]+/",
     "skip_words": [
       "Hannover",
-      "\\b30\\d{3}\\b"
-    ],
-    "require_words": [
-      "\\b2[0-2]\\d{3}\\s+Hamburg"
+      "\\b30\\d{3}\\b",
+      "\\bLeipzig\\b",
+      "\\bStade\\b",
+      "\\bNeu[- ]Wulmstorf\\b",
+      "\\bBuxtehude\\b"
     ]
   },
   {
