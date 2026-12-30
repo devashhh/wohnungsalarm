@@ -1180,6 +1180,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/hochwertiges-wg-zimmer-fuer-1-person-mit-neuer-ausstattung-balkon-ab-sofort/3383464094-203-9452",
   "https://www.kleinanzeigen.de/s-anzeige/ich-finde-deine-wohnung-makler-fuer-mietwohnungen/3610264349-203-9493",
   "https://www.kleinanzeigen.de/s-anzeige/ich-suche-eine-wohung/3607271375-203-19496",
+  "https://www.kleinanzeigen.de/s-anzeige/ich-suche-nach-eine-wohnung/3611022960-203-9512",
   "https://www.kleinanzeigen.de/s-anzeige/junge-berufstaetige-hamburgerin-sucht-eine-eigene-wohnung/3609739114-203-26478",
   "https://www.kleinanzeigen.de/s-anzeige/kein-haustier/3607457470-203-9512",
   "https://www.kleinanzeigen.de/s-anzeige/kleine-2-zimmerwohnung-in-adresslage/3597136625-203-9486",
@@ -1225,6 +1226,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-1-zimmer-wohnung-mit-balkon-zur-zwischenmiete/3591072114-203-26489",
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zi-wohnung-in-eilbek-57-m-mit-grossem-balkon/3610594846-203-26508",
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmer-altbauwohnung-in-hamburg-eppendorf/3609680612-203-9475",
+  "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmer-terassenwohnung-in-harvestehude-ab-januar/3611006981-203-9484",
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmer-wohnung-51m-mit-balkon-in-hamburg-schnelsen/3609066921-203-9492",
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmer-wohnung-barmbek-nord-januar-april-2027/3580002026-203-9448",
   "https://www.kleinanzeigen.de/s-anzeige/moeblierte-2-zimmer-wohnung-in-eidelstedt-45-m-mit-terrasse/3595965370-203-9437",
@@ -1327,6 +1329,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/neubauwohnung-zur-miete-im-herzen-von-hamburg-wentzel-dr-/3610195732-203-9416",
   "https://www.kleinanzeigen.de/s-anzeige/neues-jahr-neues-haus-wg-sucht-/3565962500-203-9471",
   "https://www.kleinanzeigen.de/s-anzeige/neugruendung-3-wg-zimmer-in-barmbek-sued-gluckstr-/3607069444-203-9468",
+  "https://www.kleinanzeigen.de/s-anzeige/neugruendung-3-wg-zimmer-in-barmbek-sued/3611023928-203-9468",
   "https://www.kleinanzeigen.de/s-anzeige/neuwertige-wohnung-mit-zwei-zimmern-sowie-balkon-und-ebk/3609606423-203-9468",
   "https://www.kleinanzeigen.de/s-anzeige/nur-tausch-buchdrucker-wohnung-63-m-hamburg-hamm/3609283369-203-9424",
   "https://www.kleinanzeigen.de/s-anzeige/nur-tausch-wohnung-in-hamburg-gegen-koeln/3610145311-203-27971",
@@ -1373,6 +1376,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/schoener-altbau-in-eimsbuettel-2-zimmer-wohnkueche-top-lage/3593882300-203-9432",
   "https://www.kleinanzeigen.de/s-anzeige/schoenes-zimmer-in-2er-wg-in-barmbek/3609242344-203-9449",
   "https://www.kleinanzeigen.de/s-anzeige/single-apartment-naehe-airbus-und-desy-all-incl-/3604103257-203-30421",
+  "https://www.kleinanzeigen.de/s-anzeige/so-macht-wohnen-spass-sanierte-2-zimmer-wohnung/3611024985-203-9442",
   "https://www.kleinanzeigen.de/s-anzeige/stadtwohnung-mit-balkon-2-zimmer-wohnung-in-hamburg-hammerbrook/3594465553-203-9416",
   "https://www.kleinanzeigen.de/s-anzeige/stadtwohnung-mit-balkon-2-zimmer-wohnung/3609816989-203-9416",
   "https://www.kleinanzeigen.de/s-anzeige/stillvoll-moebliert-renoviert-3-zimmer-im-herzen-von-winterhude/3598744767-203-9483",
@@ -1775,6 +1779,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/wohnung-im-eimsbuettel-59m2/3588948209-203-26477",
   "https://www.kleinanzeigen.de/s-anzeige/wohnung-in-ottensen/3608184978-203-9503",
   "https://www.kleinanzeigen.de/s-anzeige/wohnung-mieten/3610001613-203-15763",
+  "https://www.kleinanzeigen.de/s-anzeige/wohnung-suche/3610995077-203-26508",
   "https://www.kleinanzeigen.de/s-anzeige/wohnung-tauschen-nur-saga-/3607061103-203-9504",
   "https://www.kleinanzeigen.de/s-anzeige/wohnung-tauschen-nur-sagen/3607079451-203-9411",
   "https://www.kleinanzeigen.de/s-anzeige/wohnung-untermiete/3601247377-203-9441",
@@ -2194,7 +2199,9 @@
   "barmbek sud 2 5 zimmer altbau ideal als wohnburo praxis atelier wg|Barmbek-Süd|58",
   "helle moblierte 2 zimmer wohnung in hamburg 50 m |Barmbek-Süd|50",
   "sonnige 2 5 zimmer altbauwohnung mit balkon|Eppendorf|65",
-  "helle sehr gepflegte 2 zimmerwohnung zu vermieten|Barmbek|48"
+  "helle sehr gepflegte 2 zimmerwohnung zu vermieten|Barmbek|48",
+  "neugrundung 3 wg zimmer in barmbek sud|Barmbek|70",
+  "moblierte 2 zimmer terassenwohnung in harvestehude ab januar|Harvestehude|46"
  ],
  "Immowelt Winterhude": [
   "https://www.immowelt.de/expose/0245daff-fb9a-4985-be7d-52fb7c2fb3d7",
@@ -3348,7 +3355,7 @@
   "https://gladigau-immobilien.de/immobilie/10377-moderne-3-zimmer-neubauwohnung-mit/"
  ],
  "Gerd Hammers (Seitenänderung)": [
-  "watch:70859b269375a61b"
+  "watch:b7047880f9e1f181"
  ],
  "Wittlinger Immobilien (Seitenänderung)": [
   "watch:23dc1a0ce8cfc51e"
@@ -3415,8 +3422,10 @@
   "https://www.vonovia.de/zuhause-finden/immobilien/auf-gute-nachbarschaft-25-zimmer-wohnung-81-1066830034",
   "https://www.vonovia.de/zuhause-finden/immobilien/etwas-besonderes-individuelle-2-zimmer-wohnung-81-1384070037",
   "https://www.vonovia.de/zuhause-finden/immobilien/helle-3-zimmer-wohnung-mit-balkon-im-ruhigen-hh-rissen-87-0886430012",
+  "https://www.vonovia.de/zuhause-finden/immobilien/perfekt-fuer-familien-sanierte-4-zimmer-wohnung-81-1079190004",
   "https://www.vonovia.de/zuhause-finden/immobilien/praktisch-3-zimmer-wohnung-mit-moderner-ausstattung-81-1076950004",
-  "https://www.vonovia.de/zuhause-finden/immobilien/praktisches-1-zi-appartment-81-0886290132"
+  "https://www.vonovia.de/zuhause-finden/immobilien/praktisches-1-zi-appartment-81-0886290132",
+  "https://www.vonovia.de/zuhause-finden/immobilien/so-macht-wohnen-spass-sanierte-2-zimmer-wohnung-81-1078890035"
  ],
  "Engel & Völkers Hamburg Miete": [
   "https://www.engelvoelkers.com/de/de/exposes/0b265f29-18c3-55a7-b1a3-b5fc885b2613",
