@@ -1007,6 +1007,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-dachgeschoss-wohnung-mit-blick-ins-gruene/3607997921-203-26506",
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-dg-wohnung-im-hamburger-westen/3604975376-203-16490",
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-erdgeschosswohnung-mit-garten-terrasse-und-einbaukueche/3612413064-203-9465",
+  "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-gegen-mindestens-3-zimmer/3612825781-203-27970",
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-mietwohnung-vonovia-/3605418862-203-9507",
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-mietwohnung/3605418862-203-9507",
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-neubauwohnung-von-privat-erstbezug/3599429862-203-16478",
@@ -1037,6 +1038,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung-mit-terrasse-und-tg-in-hamburg-niendorf/3589266582-203-16475",
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung-sucht-nachmieter/3592482682-203-17622",
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung-wohnen-in-hamburg-farmsen-berne-wentzel-dr-/3497106791-203-9454",
+  "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung-zu-vermieten-wg-geeignet/3612829707-203-26491",
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung-zum-01-01-2027/3606803128-203-9445",
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung-zur-miete-37-m-/3606830548-203-9467",
   "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung-zur-miete-mit-separatem-schlafzimmer/3607348628-203-24623",
@@ -1448,6 +1450,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/schoene-altbauwohnung-nahe-elbstrand-hamburg-ottensen/3588987067-203-9502",
   "https://www.kleinanzeigen.de/s-anzeige/schoene-helle-2-zimmer-wohnung-in-eilbek-ab-01-01-frei-/3595962004-203-9467",
   "https://www.kleinanzeigen.de/s-anzeige/schoene-und-gut-geschnitte-3-zimmer-wohnung-in-uninaehe/3612804821-203-9433",
+  "https://www.kleinanzeigen.de/s-anzeige/schoene-und-gut-geschnitte-3-zimmer-wohnung-in-uninaehe/3612826986-203-9433",
   "https://www.kleinanzeigen.de/s-anzeige/schoene-und-helle-2-zimmer-wohnung-sucht-nachmieter-ab-dem-01-02-/3603588405-203-17006",
   "https://www.kleinanzeigen.de/s-anzeige/schoene-wohnung-2-5-zimmer-wohnung/3611437253-203-9507",
   "https://www.kleinanzeigen.de/s-anzeige/schoene-wohnung-in-hamburg-altona-mit-balkon/3594943024-203-9505",
@@ -2534,7 +2537,8 @@
   "wohnung zur miete hamburg 865 2 zimmer 50 m geschoss 3 4|Eppendorf|50",
   "nachmieterin gesucht nahe u lutterothstr |Eimsbüttel|49",
   "helle 2 zimmer wohnung in hamburg stellingen|Stellingen|55",
-  "schone und gut geschnitte 3 zimmer wohnung in uninahe|Rotherbaum|90"
+  "schone und gut geschnitte 3 zimmer wohnung in uninahe|Rotherbaum|90",
+  "2 zimmer wohnung zu vermieten wg geeignet|Barmbek-Süd|42"
  ],
  "Immowelt Winterhude": [
   "https://www.immowelt.de/expose/0245daff-fb9a-4985-be7d-52fb7c2fb3d7",
@@ -3750,7 +3754,7 @@
   "https://gladigau-immobilien.de/immobilie/10383-schoene-2-zimmer-souterrain-wohnung/"
  ],
  "Gerd Hammers (Seitenänderung)": [
-  "watch:b7047880f9e1f181"
+  "watch:c64778a1cabcdb9c"
  ],
  "Wittlinger Immobilien (Seitenänderung)": [
   "watch:23dc1a0ce8cfc51e"
@@ -3810,7 +3814,7 @@
   "https://www.meravis.de/mieten/wohnungssuche?tx_uoimmo_uoimmo%5Baction%5D=show&tx_uoimmo_uoimmo%5BapartmentRent%5D=5365&tx_uoimmo_uoimmo%5Bcontroller%5D=RealEstates&cHash=019f75df149bea6d079305d86c261093"
  ],
  "AKS Real Estate (Seitenänderung)": [
-  "watch:2cd87fd692ab29f1"
+  "watch:2cb8c499ac084a73"
  ],
  "Vonovia Hamburg": [
   "https://www.vonovia.de/zuhause-finden/immobilien/2-zimmer-wohnung-in-winterhude-nahe-stadtpark-81-1121710002",
