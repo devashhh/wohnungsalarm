@@ -1497,6 +1497,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/stylische-2-zimmer-wohnung-mit-moderner-ebk-im-elevon-hamburg-city-/3509497546-203-9416",
   "https://www.kleinanzeigen.de/s-anzeige/suche-1-5-2-zimmer-wohnung-in-hamburg/3611238912-203-9506",
   "https://www.kleinanzeigen.de/s-anzeige/suche-mitbewohnerin-in-einfamilienhaus-in-hh-neuenfelde/3605339402-203-9499",
+  "https://www.kleinanzeigen.de/s-anzeige/suche-nachmieter-1-zimmer-business-apartment/3613408103-203-9423",
   "https://www.kleinanzeigen.de/s-anzeige/suche-nachmieter-2-zimmer/3594602095-203-9452",
   "https://www.kleinanzeigen.de/s-anzeige/suche-nachmieter-fuer-2-zimmer-moeblierte-wohnung-zum-01-01-2027/3590823421-203-26481",
   "https://www.kleinanzeigen.de/s-anzeige/suche-nachmieter-hochwertige-1-zimmer-wohnung/3607870750-203-9423",
@@ -2108,6 +2109,7 @@
   "https://www.kleinanzeigen.de/s-anzeige/wg-zimmer-vermietung/3613191332-203-16438",
   "https://www.kleinanzeigen.de/s-anzeige/wg-zimmer-zu-vermieten/3608547010-203-9514",
   "https://www.kleinanzeigen.de/s-anzeige/willkommen-am-puls-der-hansestadt-vollmoebliertes-2-zimmer-apartment-mit-ebk-balkon-all-in-miete-uvm-/3446589243-203-9416",
+  "https://www.kleinanzeigen.de/s-anzeige/winterzauber-in-der-weissen-stadt-ein-zuhause-zum-wohlfuehlen/3589312744-203-9449",
   "https://www.kleinanzeigen.de/s-anzeige/wohnen-auf-zeit-in-barmbek-sued-2-zimmer-wohnung-mit-balkon/3598855380-203-9468",
   "https://www.kleinanzeigen.de/s-anzeige/wohnung-22453-gross-borstel-suche-nachmieter/3609254232-203-16478",
   "https://www.kleinanzeigen.de/s-anzeige/wohnung-3-zi-in-marienthal-zu-vermieten-naehe-wandsbeker-markt-/3603665901-203-23510",
@@ -2622,7 +2624,8 @@
   "nachmieter gesucht 2 zi 60 m balkon ebk in hh niendorf|Niendorf|60",
   "frisch sanierte 2 5 zi dachgeschosswohnung|Eilbek|57",
   "wg zimmer vermietung|Alsterdorf|70",
-  "super zentrale 3 zimmer wohnung|Neustadt|87"
+  "super zentrale 3 zimmer wohnung|Neustadt|87",
+  "winterzauber in der weissen stadt ein zuhause zum wohlfuhlen|Barmbek|63"
  ],
  "Immowelt Winterhude": [
   "https://www.immowelt.de/expose/0245daff-fb9a-4985-be7d-52fb7c2fb3d7",
@@ -3924,7 +3927,7 @@
   "https://www.meravis.de/mieten/wohnungssuche?tx_uoimmo_uoimmo%5Baction%5D=show&tx_uoimmo_uoimmo%5BapartmentRent%5D=5365&tx_uoimmo_uoimmo%5Bcontroller%5D=RealEstates&cHash=019f75df149bea6d079305d86c261093"
  ],
  "AKS Real Estate (Seitenänderung)": [
-  "watch:2cb8c499ac084a73"
+  "watch:2cd87fd692ab29f1"
  ],
  "Vonovia Hamburg": [
   "https://www.vonovia.de/zuhause-finden/immobilien/2-zimmer-wohnung-in-winterhude-nahe-stadtpark-81-1121710002",
